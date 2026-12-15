@@ -11,21 +11,17 @@ import { business, links } from "@/data/business";
 import { InstagramIcon } from "./icons";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className, light = false }: { className?: string; light?: boolean }) {
+export function Logo({ className }: { className?: string; light?: boolean }) {
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
-      <Image src="/images/logo/kettle-king-badge.png" alt="" width={48} height={48} className="h-11 w-11 drop-shadow-md sm:h-12 sm:w-12" priority />
-      <span className="flex flex-col leading-none">
-        <Image
-          src={light ? "/images/logo/kettle-king-mark-cream.png" : "/images/logo/kettle-king-mark.png"}
-          alt="Kettle King"
-          width={110}
-          height={71}
-          className="h-9 w-auto sm:h-10"
-          priority
-        />
-        <span className={cn("mt-0.5 pl-8 text-[9px] font-bold tracking-[0.3em] uppercase", light ? "text-champagne" : "text-caramel")}>of Nevada</span>
-      </span>
+    <span className={cn("flex items-center", className)}>
+      <Image
+        src="/images/logo/kettle-king-logo-256.png"
+        alt="Kettle King — gourmet flavored hand popped kettle corn"
+        width={256}
+        height={256}
+        className="h-14 w-14 rounded-full bg-white shadow-md sm:h-16 sm:w-16"
+        priority
+      />
     </span>
   );
 }

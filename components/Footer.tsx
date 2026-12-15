@@ -22,7 +22,7 @@ export function Footer() {
       <div className="container-kk grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-4">
-            <Image src="/images/logo/kettle-king-logo-round.png" alt="Kettle King original round logo" width={96} height={96} className="h-24 w-24 rounded-full ring-4 ring-gold" />
+            <Image src="/images/logo/kettle-king-logo-round.png" alt="Kettle King original round logo" width={96} height={96} className="h-24 w-24 rounded-full bg-white" />
             <div>
               <p className="font-display text-2xl font-black">{business.name}</p>
               <p className="script text-lg text-champagne">{business.descriptor}</p>

@@ -227,9 +227,9 @@ export function EventCalendar({ initialNow }: { initialNow: number }) {
                       <Image src={p.image} alt={p.imageAlt ?? p.name} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover object-top transition duration-500 group-hover:scale-105" />
                     </div>
                   ) : (
-                    <div className="awning-card relative grid aspect-[4/3] place-items-center overflow-hidden bg-royal">
+                    <div className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-cream">
                       <div className="absolute inset-x-0 top-0 h-6 bg-[repeating-linear-gradient(90deg,#C81016_0_22px,#FFF5DF_22px_44px)]" />
-                      <Image src="/images/logo/kettle-king-mark-cream.png" alt="" width={140} height={90} className="w-1/2 opacity-90 transition duration-500 group-hover:scale-110" />
+                      <Image src="/images/logo/kettle-king-logo-256.png" alt="" width={256} height={256} className="mt-4 w-[48%] rounded-full bg-white shadow-md transition duration-500 group-hover:scale-110" />
                     </div>
                   )}
                   <div className="p-4">
