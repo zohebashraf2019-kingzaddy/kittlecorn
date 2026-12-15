@@ -16,6 +16,7 @@ import { ShoppingBag } from "@/components/ShoppingBag";
 import { Footer } from "@/components/Footer";
 import { Toasts } from "@/components/Toasts";
 import { PopBurst } from "@/components/PopBurst";
+import { HashScroll } from "@/components/HashScroll";
 import { StructuredData } from "@/components/StructuredData";
 import { business } from "@/data/business";
 import { siteUrl } from "@/lib/site";
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ShoppingBag />
           <Toasts />
           <PopBurst />
+          <HashScroll />
         </BagProvider>
       </body>
     </html>
