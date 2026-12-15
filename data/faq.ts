@@ -1,0 +1,44 @@
+import { business } from "./business";
+
+export const faqs: { q: string; a: string }[] = [
+  {
+    q: "How do I place an order?",
+    a: `Add flavors, custom mixes, or gift boxes to your bag, then send an order inquiry from the site. You can also call or text ${business.phoneDisplay}, email ${business.email}, or message us on Instagram. Kettle King will reach out to confirm availability, pricing, and pickup before any payment is needed.`,
+  },
+  {
+    q: "Can I create my own popcorn flavor combination?",
+    a: "Yes! Use Build Your Royal Mix to blend up to four flavors, set your preferred ratios, name your creation, and preview your custom label. Custom mixes, ratios, and packaging are requests that Kettle King reviews and confirms with you.",
+  },
+  {
+    q: "Where can I pick up my order?",
+    a: "Kettle King is based in Sparks, Nevada. Pickup arrangements are confirmed directly with you after you send your request — you can also ask to pick up at an upcoming pop-up event.",
+  },
+  {
+    q: "Do you offer bulk orders?",
+    a: "Bulk orders can be requested for events, businesses, and groups. Choose “Bulk Order” on the inquiry form or reach out directly so Kettle King can confirm quantities, flavors, and pricing.",
+  },
+  {
+    q: "Can I order popcorn for a wedding or birthday?",
+    a: "Absolutely — send an inquiry with your date, guest count, flavors, and any packaging ideas such as party favors or gift boxes. Custom packaging requests are confirmed by Kettle King.",
+  },
+  {
+    q: "How does the fundraising program work?",
+    a: "Kettle King partners with schools, teams, churches, clubs, and nonprofits. Your organization earns a flat 45% of every bag sold. Start with the fundraiser form or call/text to plan the details.",
+  },
+  {
+    q: "Where can I find your next pop-up event?",
+    a: "Check “Where We're Popping Up Next” on this site and follow @kettle_kingofnevada on Instagram, where upcoming markets, fairs, and festivals are posted.",
+  },
+  {
+    q: "How can I pay for my order?",
+    a: `Wait for Kettle King to confirm your order and total first. Once confirmed, you can pay with Cash App at ${business.cashAppHandle}. Please don't send payment before your order is confirmed.`,
+  },
+  {
+    q: "Do you offer seasonal flavors?",
+    a: "Seasonal specials and promotions are announced on the site and on Instagram. Flavors in The King's Test Kitchen are concepts — ask about availability before ordering.",
+  },
+  {
+    q: "How can I ask about ingredients and allergens?",
+    a: `Please contact Kettle King directly at ${business.phoneDisplay} or ${business.email} before ordering if you have allergies or dietary questions. Ingredient and allergen details are provided directly by the business.`,
+  },
+];
