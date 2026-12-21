@@ -47,6 +47,8 @@ export interface Flavor {
   collection: "menu" | "test-kitchen";
   available: boolean;
   price: number | null;
+  /** Real product photo in /public, e.g. "/images/flavors/churro.webp". Falls back to the illustrated bag. */
+  photo?: string;
   visual: FlavorVisual;
 }
 

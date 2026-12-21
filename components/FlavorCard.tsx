@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Eye, Plus, ShoppingBag, Wand, X } from "lucide-react";
 import type { Flavor } from "@/data/flavors";
@@ -67,9 +68,19 @@ export function FlavorCard({ flavor, index = 0 }: { flavor: Flavor; index?: numb
             </span>
           </span>
         ))}
-        <div className="relative w-40 transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:-rotate-2">
-          <FlavorBag flavorId={flavor.id} className="h-auto w-full" />
-        </div>
+        {flavor.photo ? (
+          <Image
+            src={flavor.photo}
+            alt={`${flavor.name} kettle corn`}
+            fill
+            sizes="(min-width:1280px) 25vw, (min-width:640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+          />
+        ) : (
+          <div className="relative w-40 transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:-rotate-2">
+            <FlavorBag flavorId={flavor.id} className="h-auto w-full" />
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
@@ -130,8 +141,10 @@ export function FlavorDetails({ flavor, open, onClose }: { flavor: Flavor; open:
         <X className="h-5 w-5" />
       </button>
       <div className="grid md:grid-cols-2">
-        <div className="relative flex items-center justify-center p-8" style={{ background: `radial-gradient(circle at 50% 60%, ${flavor.visual.swatch}40, #FFF5DF 70%)` }}>
-          {concept ? <KernelSample flavorId={flavor.id} className="w-56" /> : <FlavorBag flavorId={flavor.id} className="w-56" />}
+        <div className="relative flex min-h-72 items-center justify-center overflow-hidden p-8" style={{ background: `radial-gradient(circle at 50% 60%, ${flavor.visual.swatch}40, #FFF5DF 70%)` }}>
+          {flavor.photo ? (
+            <Image src={flavor.photo} alt={`${flavor.name} kettle corn`} fill sizes="(min-width:768px) 450px, 100vw" className="object-cover" />
+          ) : concept ? <KernelSample flavorId={flavor.id} className="w-56" /> : <FlavorBag flavorId={flavor.id} className="w-56" />}
         </div>
         <div className="p-6 sm:p-8">
           {concept && <span className="chip border-gold bg-champagne/40 text-ink">Flavor Concept • Request Availability</span>}
