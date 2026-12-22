@@ -20,8 +20,6 @@ export const spamFields = {
 
 export const orderTypes = [
   "Individual Order",
-  "Custom Popcorn Mix",
-  "Gift Box",
   "Bulk Order",
   "Birthday Party",
   "Wedding",
@@ -38,37 +36,12 @@ export const fulfillmentOptions = [
 
 export const contactMethods = ["Phone Call", "Text Message", "Email"] as const;
 
-const mixPart = z.object({ flavorId: z.string().max(60), pct: z.number().min(0).max(100) });
-
-export const bagItemSchema = z.discriminatedUnion("kind", [
-  z.object({ id: z.string().max(60), kind: z.literal("flavor"), flavorId: z.string().max(60), qty: z.number().int().min(1).max(99) }),
-  z.object({
-    id: z.string().max(60),
-    kind: z.literal("mix"),
-    experience: z.enum(["single", "mix", "bundle", "surprise"]),
-    name: z.string().max(60),
-    parts: z.array(mixPart).min(1).max(4),
-    sizeId: z.string().max(40),
-    qty: z.number().int().min(1).max(99),
-    sweetness: z.string().max(30).optional(),
-    spice: z.string().max(30).optional(),
-    seasoning: z.string().max(30).optional(),
-    packaging: z.string().max(60),
-    labelColor: z.enum(["red", "gold", "black", "pink", "blue", "green"]),
-    notes: z.string().max(600).optional(),
-  }),
-  z.object({
-    id: z.string().max(60),
-    kind: z.literal("giftbox"),
-    promoId: z.string().max(60),
-    flavorIds: z.array(z.string().max(60)).length(3),
-    recipient: z.string().max(80).optional(),
-    message: z.string().max(300).optional(),
-    pickupDate: z.string().max(20).optional(),
-    qty: z.number().int().min(1).max(99),
-    unitPrice: z.number().min(0).max(1000),
-  }),
-]);
+export const bagItemSchema = z.object({
+  id: z.string().max(60),
+  kind: z.literal("flavor"),
+  flavorId: z.string().max(60),
+  qty: z.number().int().min(1).max(99),
+});
 
 export const orderInquirySchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name").max(80),

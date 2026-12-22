@@ -23,7 +23,7 @@ import { siteUrl } from "@/lib/site";
 
 const title = "Kettle King of Nevada | Gourmet Kettle Corn in Reno & Sparks";
 const description =
-  "Discover hand-popped gourmet kettle corn in Sparks and Reno, Nevada. Explore delicious flavors, create a custom popcorn mix, order gift boxes, and start a local fundraiser.";
+  "Discover hand-popped gourmet kettle corn in Sparks and Reno, Nevada. Explore 11 gourmet flavors, send an order request, and start a local fundraiser.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -34,9 +34,8 @@ export const metadata: Metadata = {
     "Gourmet popcorn Reno NV",
     "Kettle corn Sparks NV",
     "Kettle corn Reno",
-    "Custom popcorn Nevada",
+    "Gourmet popcorn Nevada",
     "Popcorn fundraising Reno",
-    "Gourmet popcorn gift boxes",
     "Northern Nevada kettle corn",
     "Popcorn wedding favors Reno",
     "Local popcorn business Sparks",
@@ -51,13 +50,13 @@ export const metadata: Metadata = {
     description,
     url: "/",
     locale: "en_US",
-    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "Kettle King gourmet kettle corn bags beneath a golden crown" }],
+    images: [{ url: "/images/kettle-king-social.jpg", width: 1200, height: 630, alt: "Kettle King gourmet kettle corn bags beneath a golden crown" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/og-image.jpg"],
+    images: ["/images/kettle-king-social.jpg"],
   },
   robots: { index: true, follow: true },
   category: "food",

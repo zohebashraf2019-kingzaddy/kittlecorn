@@ -15,11 +15,11 @@ export function Logo({ className }: { className?: string; light?: boolean }) {
   return (
     <span className={cn("flex items-center", className)}>
       <Image
-        src="/images/logo/kettle-king-logo-256.png"
-        alt="Kettle King — gourmet flavored hand popped kettle corn"
+        src="/images/logo/kettle-king-badge-256.png"
+        alt="Kettle King — gourmet flavored hand popped kettle corn, Reno, NV"
         width={256}
         height={256}
-        className="h-14 w-14 rounded-full bg-white shadow-md sm:h-16 sm:w-16"
+        className="h-14 w-14 rounded-full shadow-md sm:h-16 sm:w-16"
         priority
       />
     </span>
@@ -104,8 +104,8 @@ export function Navigation() {
           </ul>
 
           <div className="flex items-center gap-2.5">
-            <Link href="/#build" data-pop className="btn-royal hidden !px-5 !py-3 text-[13px] md:inline-flex">
-              BUILD YOUR BAG
+            <Link href="/#flavors" data-pop className="btn-royal hidden !px-5 !py-3 text-[13px] md:inline-flex">
+              ORDER POPCORN
             </Link>
             <BagButton />
             <button
@@ -154,8 +154,8 @@ export function Navigation() {
               ))}
             </ul>
             <div className="container-kk mt-8 mb-28 flex flex-col gap-3">
-              <Link href="/#build" onClick={() => setOpen(false)} className="btn-gold">
-                BUILD YOUR BAG
+              <Link href="/#flavors" onClick={() => setOpen(false)} className="btn-gold">
+                ORDER POPCORN
               </Link>
               <a href={links.tel} className="btn-ghost-light">
                 <Phone className="h-4 w-4" /> Call {business.phoneDisplay}

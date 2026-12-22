@@ -102,7 +102,7 @@ export function Gallery() {
   return (
     <section id="gallery" className="bg-popcorn py-20 sm:py-28">
       <div className="container-kk">
-        <SectionHeading eyebrow="Gallery" title={<>Life Behind <span className="text-royal">the Pop</span></>} sub="Real batches, real bags, real markets — plus a few flyers from our favorite events." />
+        <SectionHeading eyebrow="Gallery" title={<>Life Behind <span className="text-royal">the Pop</span></>} sub="Our flavors up close, the bags they come in, and the King out and about." />
         <div className="mt-12 columns-2 gap-4 md:columns-3 lg:columns-4 [&>*]:mb-4">
           {galleryItems.map((g, i) => (
             <Reveal key={g.id} delay={(i % 4) * 0.05} className="break-inside-avoid">

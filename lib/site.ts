@@ -10,11 +10,9 @@ export function siteUrl() {
 export const navLinks = [
   { label: "Home", href: "/#home" },
   { label: "Our Flavors", href: "/#flavors" },
-  { label: "Build Your Mix", href: "/#build" },
-  { label: "Gift Boxes", href: "/#gifts" },
   { label: "Fundraisers", href: "/fundraisers" },
   { label: "Events", href: "/#events" },
   { label: "Gallery", href: "/#gallery" },
-  { label: "Our Story", href: "/#story" },
+  { label: "About Us", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];

@@ -36,15 +36,15 @@ export function VideoShowcase() {
               From the kettle <span className="gold-text">to the crown.</span>
             </>
           }
-          sub="Golden kernels, rich caramel, bold seasonings, and gold bags with the red Kettle King crown. Turn the sound on."
+          sub="Golden kernels, freshly popped and finished with rich caramel. Turn the sound on."
         />
         <Reveal className="mx-auto mt-12 max-w-5xl">
           <div className="relative overflow-hidden rounded-[28px] border-4 border-gold shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]">
             <video
               ref={ref}
               className="aspect-video w-full bg-ink object-cover"
-              src="/videos/kettle-king-commercial.mp4"
-              poster="/images/products/kettle-kernels.webp"
+              src="/videos/kettle-king-popping.mp4"
+              poster="/images/video/commercial-finale.webp"
               muted={muted}
               playsInline
               loop

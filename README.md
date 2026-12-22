@@ -11,16 +11,12 @@ Designed & developed by **[Nexora Digital LLC](https://www.nexoradigital.live)**
 
 | Area | What it does |
 | --- | --- |
-| **Cinematic hero** | Product composition from the brand commercial, floating illustrated kernels, gold sparkles, desktop mouse parallax, popcorn "pop" bursts on buttons |
-| **Royal Lineup** | 11 official menu flavors with filters (Sweet, Savory, Spicy, Fruity, Specialty, Seasonal), illustrated gold-foil bags, hover lift, quantity, Add to Bag / Add to Mix / Details |
-| **King's Test Kitchen** | 16 demo flavor concepts marked *Flavor Concept • Request Availability* |
-| **Build Your Royal Mix** | 7-step configurator: experience, bag size, up to 4 flavors, live ratio sliders that always total 100%, taste options, custom name + label color, review. Kernels fall into a transparent gold bag that re-layers as ratios change |
-| **Find Your Perfect Pop** | 4-question rule-based quiz (no AI API) that respects heat tolerance and returns 3 combos |
-| **Christmas gift box** | 3 bags for $25 builder with animated box; auto-hides after Dec 25, 2026 |
+| **Cinematic hero** | Product lineup beneath a golden crown, desktop mouse parallax, popcorn "pop" bursts on buttons |
+| **Royal Lineup** | The 11 official menu flavors with bag pictures and filters. Shows 4, then "Click here to view more" |
 | **Fundraisers** (`/fundraisers`) | Vintage *Kettle King Gazette* landing page, animated 45% stat, live earnings calculator, inquiry form |
 | **Events** | Upcoming cards (directions, Google/ICS calendar, event pickup), month calendar, past pop-ups. Events auto-move to *past* using America/Los_Angeles time |
 | **Gallery** | Masonry gallery with full-screen lightbox, swipe, zoom, video playback |
-| **Shopping bag** | Slide-out bag saved in `localStorage`; edit mixes & gift boxes, change quantities, Cash App link with "wait for confirmation" notice |
+| **Shopping bag** | Slide-out bag saved in `localStorage`; change quantities, Cash App link with "wait for confirmation" notice |
 | **Order inquiry** (`/order`) | Full summary + customer form, sent server-side via Resend; prefilled email/SMS fallback when email isn't configured |
 | **SEO** | Metadata, Open Graph, LocalBusiness/Product/FAQ JSON-LD, `sitemap.xml`, `robots.txt` |
 
@@ -70,7 +66,7 @@ Requires Node.js 20+.
 *Quick test without a domain:* `EMAIL_FROM="Kettle King <onboarding@resend.dev>"` only delivers to the email that owns the Resend account.
 
 What gets sent:
-- **Owner email** — subject `New Kettle King Order Inquiry – [Customer Name]`, with customer info, contact & pickup details, every product/mix with percentage breakdowns, quantities, packaging, special instructions, submission time (Pacific) and a unique reference number (e.g. `KK-261215-7QF2`). *Reply* goes straight to the customer.
+- **Owner email** — subject `New Kettle King Order Inquiry – [Customer Name]`, with customer info, contact & pickup details, every flavor and quantity, special instructions, submission time (Pacific) and a unique reference number (e.g. `KK-261215-7QF2`). *Reply* goes straight to the customer.
 - **Customer acknowledgment** — "Thank you for creating something delicious with Kettle King!… Your order is pending confirmation."
 
 Protection built in: client + server Zod validation, honeypot field, minimum fill time, per-IP rate limiting (5 per 10 min per form), idempotency keys to stop duplicate submissions.
@@ -84,7 +80,7 @@ Protection built in: client + server Zod validation, honeypot field, minimum fil
 3. Add the environment variables above under **Settings → Environment Variables** (Production + Preview).
 4. **Deploy.** Add the custom domain under **Settings → Domains**, then set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
 
-The homepage revalidates hourly, and promotions/events are also re-checked in the visitor's browser, so expired items disappear on time.
+The homepage revalidates hourly, and events are also re-checked in the visitor's browser, so expired items disappear on time.
 
 ---
 
@@ -95,9 +91,8 @@ All business content lives in `/data`:
 | File | Edit to… |
 | --- | --- |
 | `data/business.ts` | Phone, email, Instagram, Cash App, service area, tagline |
-| `data/flavors.ts` | Add/rename flavors, set `available: false` to hide, add a confirmed `price`, set heat, change illustration colors. `collection: "test-kitchen"` = concept flavors |
-| `data/settings.ts` | Bag sizes (set `confirmed: true` + `price` once known), label colors, packaging options, quiz combinations |
-| `data/promotions.ts` | Christmas special price, dates (`endsAt`), `extended: true` to keep it running, `enabled: false` to hide; gift inquiry options |
+| `data/flavors.ts` | Add/rename flavors, set `available: false` to hide, add a confirmed `price`, set heat, change how many show first |
+| `data/about.ts` | Owner name, photo and bio (shows "Bio coming soon" until filled in) |
 | `data/events.ts` | Add upcoming pop-ups (ISO time with Pacific offset, e.g. `2027-03-14T10:00:00-07:00`). Past events move automatically |
 | `data/fundraisers.ts` | 45% share, calculator defaults, organization list, steps |
 | `data/gallery.ts` | Gallery photos/videos and captions |
@@ -123,7 +118,7 @@ All business content lives in `/data`:
 { id: "caramel", ..., price: 8 }   // shows $8 instead of "Price confirmed upon request"
 ```
 
-Images live in `/public/images/{logo,products,events,gallery,promotions}` and video in `/public/videos`.
+Images live in `/public/images/{logo,flavors,products,events,gallery,promotions,video}` and video in `/public/videos`.
 
 ---
 
@@ -140,8 +135,8 @@ Today: customers send an inquiry → Kettle King confirms total → customer pay
 ```
 app/                 routes (/, /fundraisers, /order, /privacy, /terms), API routes, SEO
   api/order-inquiry  api/fundraiser  api/event-inquiry  api/contact
-components/          Navigation, Hero, FlavorCard, FlavorBuilder, PopcornBagPreview,
-                     FlavorQuiz, GiftBoxBuilder, FundraisingCalculator, EventCalendar,
+components/          Navigation, Hero, FlavorCard, AboutSection,
+                     FundraisingCalculator, EventCalendar,
                      ShoppingBag, InquiryForm, Gallery, Footer, forms/, popcorn/
 data/                editable business content
 lib/                 schemas (Zod), utilities, events, payments, server email handler

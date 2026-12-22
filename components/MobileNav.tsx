@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { House, MessageCircle, ShoppingBag, Sparkles, Wand } from "lucide-react";
+import { House, MessageCircle, ShoppingBag, Sparkles, Store } from "lucide-react";
 import { useBag } from "./BagProvider";
 
 export function MobileNav() {
@@ -16,14 +16,14 @@ export function MobileNav() {
         <Link href="/#home" className={item}>
           <House className="h-5 w-5" /> Home
         </Link>
-        <Link href="/#flavors" className={item}>
-          <Sparkles className="h-5 w-5" /> Flavors
+        <Link href="/#about" className={item}>
+          <Store className="h-5 w-5" /> About
         </Link>
-        <Link href="/#build" className="-mt-5 flex flex-1 flex-col items-center justify-end gap-0.5 pb-2 text-[10.5px] font-bold text-champagne">
+        <Link href="/#flavors" className="-mt-5 flex flex-1 flex-col items-center justify-end gap-0.5 pb-2 text-[10.5px] font-bold text-champagne">
           <span className="grid h-12 w-12 place-items-center rounded-full bg-royal text-cream shadow-royal ring-4 ring-ink">
-            <Wand className="h-5 w-5" />
+            <Sparkles className="h-5 w-5" />
           </span>
-          Build a Mix
+          Flavors
         </Link>
         <button onClick={openBag} className={item} aria-label={`My bag, ${count} items`}>
           <span className="relative">

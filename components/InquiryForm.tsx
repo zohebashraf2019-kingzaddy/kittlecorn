@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,7 +33,6 @@ export function InquiryForm() {
     register,
     handleSubmit,
     getValues,
-    setValue,
     watch,
     formState: { errors },
   } = useForm<FormValues>({
@@ -45,13 +44,6 @@ export function InquiryForm() {
       instructions: [note ? `Interested in: ${note}` : "", ev ? `Pickup at: ${ev.name} (${ev.venue})` : ""].filter(Boolean).join("\n"),
     },
   });
-
-  // Infer a sensible order type from the bag
-  useEffect(() => {
-    if (!hydrated || initialType) return;
-    if (items.some((i) => i.kind === "giftbox")) setValue("orderType", "Gift Box");
-    else if (items.some((i) => i.kind === "mix")) setValue("orderType", "Custom Popcorn Mix");
-  }, [hydrated, items, initialType, setValue]);
 
   const fulfillment = watch("fulfillment");
 
@@ -196,7 +188,7 @@ export function InquiryForm() {
             ) : items.length === 0 ? (
               <div className="rounded-2xl border-2 border-dashed border-gold/50 p-5 text-center">
                 <p className="font-semibold">Your bag is empty.</p>
-                <p className="mt-1 text-sm text-ink/60">You can still send a general request (bulk, events, gifts) using the notes field — or add something first.</p>
+                <p className="mt-1 text-sm text-ink/60">You can still send a general request (bulk or events) using the notes field — or add something first.</p>
                 <Link href="/#flavors" className="btn-outline mt-3 !py-2 text-xs">
                   <Sparkles className="h-3.5 w-3.5" /> Browse flavors
                 </Link>
@@ -217,7 +209,7 @@ export function InquiryForm() {
               <FormStatus state={state} fallback={fallback} successTitle="" successBody="" />
               <SubmitButton state={state} label="SEND MY ORDER REQUEST" />
               <p className="text-center text-xs text-ink/60">
-                Custom mixes are subject to availability. Kettle King will confirm your order, pricing, and pickup arrangements before payment is required.
+                Kettle King will confirm your order, pricing, and pickup arrangements before payment is required.
               </p>
             </div>
           </div>

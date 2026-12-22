@@ -4,24 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { MapPin, Play, Sparkles, Wand } from "lucide-react";
-import { SingleKernel } from "./popcorn/FlavorBag";
+import { MapPin, Play, ShoppingBag } from "lucide-react";
 import { CrownIcon } from "./icons";
-
-const floaters = [
-  { f: "classic-kettle", x: "2%", y: "30%", s: 46, d: 0 },
-  { f: "caramel", x: "47%", y: "12%", s: 40, d: 1.2 },
-  { f: "chile-lime", x: "50%", y: "80%", s: 44, d: 2.1 },
-  { f: "fruity", x: "91%", y: "12%", s: 38, d: 0.6 },
-  { f: "cheddar", x: "93%", y: "70%", s: 48, d: 1.7 },
-  { f: "strawberry-cheesecake", x: "40%", y: "90%", s: 34, d: 2.6 },
-  { f: "classic-kettle", x: "66%", y: "5%", s: 32, d: 3.1 },
-  { f: "caramel", x: "2%", y: "86%", s: 36, d: 0.9 },
-];
-
-const sparkles = [
-  ["58%", "22%", 0], ["80%", "30%", 1.1], ["66%", "56%", 2], ["88%", "44%", 0.5], ["74%", "16%", 1.6], ["48%", "40%", 2.4],
-] as const;
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -31,8 +15,6 @@ export function Hero() {
   const sy = useSpring(my, { stiffness: 60, damping: 20 });
   const imgX = useTransform(sx, (v) => v * -14);
   const imgY = useTransform(sy, (v) => v * -10);
-  const floatX = useTransform(sx, (v) => v * 28);
-  const floatY = useTransform(sy, (v) => v * 22);
 
   useEffect(() => {
     if (reduce) return;
@@ -63,31 +45,17 @@ export function Hero() {
           transition={{ duration: 16, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
         >
           <Image
-            src="/images/products/hero-royal-lineup.webp"
-            alt="Caramel, Classic Kettle, Chile Lime and Fruity Kettle King bags beneath a floating golden crown"
+            src="/images/products/hero-lineup.webp"
+            alt="Caramel, Chile Lime, Classic Kettle, Fruity and Strawberry Cheesecake Kettle King bags beneath a golden crown"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[72%_60%]"
+            className="object-cover object-[100%_50%]"
           />
         </motion.div>
       </motion.div>
-      <div className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,#F3E6CC_0%,#F3E6CCf2_30%,#F3E6CCb3_44%,transparent_62%)] lg:block" />
+      <div className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,#F3E6CC_0%,#F3E6CCd9_34%,transparent_50%)] lg:block" />
       <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-40 bg-gradient-to-t from-parchment to-transparent lg:block" />
-
-      {/* floating kernels */}
-      <motion.div className="pointer-events-none absolute inset-0 -z-[5]" style={{ x: floatX, y: floatY }} aria-hidden="true">
-        {floaters.map((k, i) => (
-          <div key={i} className="absolute animate-float" style={{ left: k.x, top: k.y, animationDelay: `${k.d}s`, animationDuration: `${6 + (i % 3) * 1.6}s` }}>
-            <SingleKernel flavorId={k.f} seed={i * 97 + 3} size={k.s} className="drop-shadow-[0_8px_10px_rgba(59,29,5,0.25)]" />
-          </div>
-        ))}
-        {sparkles.map(([x, y, d], i) => (
-          <span key={i} className="absolute hidden animate-sparkle text-champagne lg:block" style={{ left: x, top: y, animationDelay: `${d}s` }}>
-            <Sparkles className="h-5 w-5 drop-shadow-[0_0_6px_#FFD875]" />
-          </span>
-        ))}
-      </motion.div>
 
       <div className="container-kk grid min-h-[calc(100svh-104px)] items-center gap-6 pt-10 pb-6 lg:min-h-[700px] lg:grid-cols-[1.25fr_0.75fr] lg:py-16">
         <div className="relative z-10 max-w-2xl">
@@ -113,11 +81,8 @@ export function Hero() {
           </motion.p>
 
           <motion.div {...fade(0.46)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="#build" data-pop className="btn-royal !py-4 text-[15px]">
-              <Wand className="h-4 w-4" /> Build Your Royal Mix
-            </Link>
-            <Link href="#flavors" data-pop className="btn-gold !py-4 text-[15px]">
-              Explore Our Flavors
+            <Link href="#flavors" data-pop className="btn-royal !py-4 text-[15px]">
+              <ShoppingBag className="h-4 w-4" /> Explore Our Flavors
             </Link>
             <Link href="#events" data-pop className="btn-outline !py-4 text-[15px]">
               <MapPin className="h-4 w-4" /> Find Us Near You
@@ -137,15 +102,15 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3 }}
-          className="relative -mx-5 aspect-[4/3] overflow-hidden sm:-mx-8 sm:aspect-[16/10] lg:hidden"
+          className="relative -mx-5 aspect-[6/5] overflow-hidden sm:-mx-8 lg:hidden"
         >
           <Image
-            src="/images/products/hero-royal-lineup.webp"
-            alt="Kettle King bags of Caramel, Classic Kettle, Chile Lime and Fruity under a golden crown"
+            src="/images/products/hero-lineup-mobile.webp"
+            alt="Kettle King bags of Chile Lime, Classic Kettle and Fruity under a golden crown"
             fill
             priority
             sizes="100vw"
-            className="scale-[1.35] object-cover object-[68%_62%]"
+            className="object-cover object-center"
           />
           <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-parchment to-transparent" />
         </motion.div>
@@ -154,7 +119,7 @@ export function Hero() {
   );
 }
 
-const marqueeItems = ["HAND-POPPED IN NEVADA", "FAMILY OWNED", "GOURMET FLAVORS", "CUSTOM ORDERS", "FUNDRAISERS", "LOCAL EVENTS", "GIFT BOXES"];
+const marqueeItems = ["HAND-POPPED IN NEVADA", "FAMILY OWNED", "GOURMET FLAVORS", "CUSTOM ORDERS", "FUNDRAISERS", "LOCAL EVENTS"];
 
 export function Marquee() {
   const row = (

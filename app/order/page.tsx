@@ -4,7 +4,7 @@ import { InquiryForm } from "@/components/InquiryForm";
 
 export const metadata: Metadata = {
   title: "Send Your Order Request",
-  description: "Send your Kettle King order inquiry — flavors, custom mixes, gift boxes, and bulk orders. Kettle King confirms availability, pricing, and pickup before payment.",
+  description: "Send your Kettle King order inquiry — flavors, event orders, and bulk orders. Kettle King confirms availability, pricing, and pickup before payment.",
   alternates: { canonical: "/order" },
 };
 

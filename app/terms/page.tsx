@@ -11,8 +11,8 @@ export default function TermsPage() {
       <div className="mt-8 space-y-5 leading-relaxed text-ink/80">
         <h2 className="font-display text-2xl font-black text-ink">Order inquiries</h2>
         <p>Submitting a request on this website is an inquiry, not a completed purchase. {business.name} will contact you to confirm availability, pricing, quantities, and pickup arrangements. Your order is pending until confirmed.</p>
-        <h2 className="font-display text-2xl font-black text-ink">Custom mixes, sizes & packaging</h2>
-        <p>Custom flavor combinations, ratios, bag sizes, label previews, and packaging requests are previews and preferences. They are subject to production feasibility and owner confirmation. Flavors shown in The King&apos;s Test Kitchen are concepts and are not guaranteed to be available.</p>
+        <h2 className="font-display text-2xl font-black text-ink">Flavors, sizes & packaging</h2>
+        <p>Product pictures are for illustration. Flavors, bag sizes, and packaging are subject to availability and owner confirmation.</p>
         <h2 className="font-display text-2xl font-black text-ink">Pricing & payment</h2>
         <p>Only confirmed prices are shown on this site. Items without a confirmed price are quoted upon request. Please wait for Kettle King to confirm your order and total before submitting payment via Cash App. Payments are not automatically recorded as paid.</p>
         <h2 className="font-display text-2xl font-black text-ink">Promotions</h2>

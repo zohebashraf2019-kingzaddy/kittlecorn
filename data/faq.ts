@@ -1,13 +1,14 @@
 import { business } from "./business";
+import { menuFlavors } from "./flavors";
 
 export const faqs: { q: string; a: string }[] = [
   {
     q: "How do I place an order?",
-    a: `Add flavors, custom mixes, or gift boxes to your bag, then send an order inquiry from the site. You can also call or text ${business.phoneDisplay}, email ${business.email}, or message us on Instagram. Kettle King will reach out to confirm availability, pricing, and pickup before any payment is needed.`,
+    a: `Add your favorite flavors to your bag, then send an order inquiry from the site. You can also call or text ${business.phoneDisplay}, email ${business.email}, or message us on Instagram. Kettle King will reach out to confirm availability, pricing, and pickup before any payment is needed.`,
   },
   {
-    q: "Can I create my own popcorn flavor combination?",
-    a: "Yes! Use Build Your Royal Mix to blend up to four flavors, set your preferred ratios, name your creation, and preview your custom label. Custom mixes, ratios, and packaging are requests that Kettle King reviews and confirms with you.",
+    q: "What flavors do you offer?",
+    a: `Our menu has ${menuFlavors.length} flavors: ${menuFlavors.map((f) => f.name).join(", ")}.`,
   },
   {
     q: "Where can I pick up my order?",
@@ -19,7 +20,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can I order popcorn for a wedding or birthday?",
-    a: "Absolutely — send an inquiry with your date, guest count, flavors, and any packaging ideas such as party favors or gift boxes. Custom packaging requests are confirmed by Kettle King.",
+    a: "Absolutely — send an inquiry with your date, guest count, flavors, and any packaging ideas. Custom packaging requests are confirmed by Kettle King.",
   },
   {
     q: "How does the fundraising program work?",
@@ -35,7 +36,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Do you offer seasonal flavors?",
-    a: "Seasonal specials and promotions are announced on the site and on Instagram. Flavors in The King's Test Kitchen are concepts — ask about availability before ordering.",
+    a: "Seasonal specials and promotions are announced on the site and on Instagram.",
   },
   {
     q: "How can I ask about ingredients and allergens?",

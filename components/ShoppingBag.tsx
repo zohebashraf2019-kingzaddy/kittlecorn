@@ -3,41 +3,25 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Gift, Minus, Pencil, Plus, ShoppingBag as BagIcon, Trash2, X } from "lucide-react";
+import { Minus, Plus, ShoppingBag as BagIcon, Trash2, X } from "lucide-react";
 import { useBag } from "./BagProvider";
 import { FlavorBag } from "./popcorn/FlavorBag";
-import { bagTotals, describeItem, labelColor, money, unitPrice } from "@/lib/utils";
+import { bagTotals, describeItem, money, unitPrice } from "@/lib/utils";
 import type { BagItem } from "@/lib/types";
 import { activePaymentProviders } from "@/lib/payments";
 import { CashAppIcon } from "./icons";
 
-export function ItemThumb({ item, className = "h-20 w-16" }: { item: BagItem; className?: string }) {
-  if (item.kind === "flavor") return <FlavorBag flavorId={item.flavorId} className={className} />;
-  if (item.kind === "mix") {
-    const c = labelColor(item.labelColor);
-    return <FlavorBag parts={item.parts} sticker="Custom" labelText={item.name || "Royal Mix"} labelBg={c.bg} labelRing={c.ring} labelInk={c.ink} darkMark={c.id !== "black"} className={className} />;
-  }
-  return (
-    <span className={`grid place-items-center rounded-2xl bg-royal text-cream ${className}`}>
-      <Gift className="h-7 w-7" />
-    </span>
-  );
-}
-
 export function BagLine({ item, compact = false }: { item: BagItem; compact?: boolean }) {
-  const { setQty, removeItem, editMix, editGift } = useBag();
+  const { setQty, removeItem } = useBag();
   const { title, lines } = describeItem(item);
   const price = unitPrice(item);
   return (
     <li className="flex gap-3 rounded-2xl border border-gold/25 bg-white/70 p-3">
-      <ItemThumb item={item} className={compact ? "h-16 w-12 shrink-0" : "h-20 w-16 shrink-0"} />
+      <FlavorBag flavorId={item.flavorId} sizes="64px" className={compact ? "h-16 w-12 shrink-0" : "h-20 w-16 shrink-0"} />
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="font-display text-base leading-tight font-black">{title}</p>
-            <p className="text-[11px] font-bold tracking-wider text-caramel uppercase">
-              {item.kind === "mix" ? "Custom mix" : item.kind === "giftbox" ? "Gift box" : "Flavor"}
-            </p>
           </div>
           <button onClick={() => removeItem(item.id)} className="rounded-full p-1.5 text-ink/50 hover:bg-royal/10 hover:text-royal" aria-label={`Remove ${title}`}>
             <Trash2 className="h-4 w-4" />
@@ -61,16 +45,6 @@ export function BagLine({ item, compact = false }: { item: BagItem; compact?: bo
             </button>
           </div>
           <div className="flex items-center gap-2">
-            {item.kind === "mix" && (
-              <button onClick={() => editMix(item)} className="chip border-ink/15 text-ink hover:border-gold">
-                <Pencil className="h-3 w-3" /> Edit
-              </button>
-            )}
-            {item.kind === "giftbox" && (
-              <button onClick={() => editGift(item)} className="chip border-ink/15 text-ink hover:border-gold">
-                <Pencil className="h-3 w-3" /> Edit
-              </button>
-            )}
             <span className="text-right text-xs font-bold text-ink">
               {price == null ? <span className="font-semibold text-caramel">Price confirmed upon request</span> : money(price * item.qty)}
             </span>
@@ -165,13 +139,10 @@ export function ShoppingBag() {
                     <BagIcon className="h-9 w-9" />
                   </span>
                   <p className="mt-4 font-display text-xl font-black">Your bag is empty</p>
-                  <p className="mt-1 max-w-xs text-sm text-ink/60">Every kernel deserves a crown. Pick a flavor or build your own royal mix.</p>
+                  <p className="mt-1 max-w-xs text-sm text-ink/60">Every kernel deserves a crown. Pick a flavor to get started.</p>
                   <div className="mt-6 flex flex-col gap-2">
-                    <Link href="/#flavors" onClick={closeBag} className="btn-outline">
+                    <Link href="/#flavors" onClick={closeBag} className="btn-royal">
                       Explore flavors
-                    </Link>
-                    <Link href="/#build" onClick={closeBag} className="btn-royal">
-                      Build your royal mix
                     </Link>
                   </div>
                 </div>

@@ -1,6 +1,5 @@
 import { business } from "@/data/business";
-import { menuFlavors } from "@/data/flavors";
-import { christmasSpecial, isPromotionActive } from "@/data/promotions";
+import { bagPhoto, menuFlavors } from "@/data/flavors";
 import { siteUrl } from "@/lib/site";
 
 /** LocalBusiness + Product structured data using only confirmed details. */
@@ -13,8 +12,8 @@ export function StructuredData() {
     name: business.name,
     description: business.description,
     url,
-    image: `${url}/images/og-image.jpg`,
-    logo: `${url}/images/logo/kettle-king-logo-round.png`,
+    image: `${url}/images/kettle-king-social.jpg`,
+    logo: `${url}/images/logo/kettle-king-badge.png`,
     telephone: business.phoneE164,
     email: business.email,
     servesCuisine: "Gourmet kettle corn",
@@ -36,6 +35,7 @@ export function StructuredData() {
           "@type": "Product",
           name: `${f.name} Kettle Corn`,
           description: f.description,
+          image: `${url}${bagPhoto(f.id)}`,
           category: "Kettle Corn",
           brand: { "@type": "Brand", name: business.name },
           ...(f.price != null
@@ -43,21 +43,6 @@ export function StructuredData() {
             : {}),
         },
       })),
-      ...(isPromotionActive(christmasSpecial)
-        ? [
-            {
-              "@type": "ListItem",
-              position: menuFlavors.length + 1,
-              item: {
-                "@type": "Product",
-                name: "Christmas Gift Box — 3 Bags",
-                description: "Choose any three flavors. Includes a festive holiday gift box.",
-                brand: { "@type": "Brand", name: business.name },
-                offers: { "@type": "Offer", price: christmasSpecial.price, priceCurrency: "USD", priceValidUntil: christmasSpecial.endsAt.slice(0, 10) },
-              },
-            },
-          ]
-        : []),
     ],
   };
 

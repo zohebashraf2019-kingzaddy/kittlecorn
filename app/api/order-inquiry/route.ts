@@ -14,7 +14,6 @@ function itemsHtml(d: OrderInquiry) {
       return `<tr>
         <td style="padding:10px 12px 10px 0;border-bottom:1px solid #F3E3B8;vertical-align:top">
           <strong style="color:#171310">${esc(title)}</strong>
-          <span style="display:inline-block;margin-left:6px;font-size:11px;color:#A85C24;text-transform:uppercase">${esc(it.kind === "mix" ? "Custom mix" : it.kind === "giftbox" ? "Gift box" : "Flavor")}</span>
           ${lines.map((l) => `<div style="color:#5a4a3a;font-size:13px">${esc(l)}</div>`).join("")}
         </td>
         <td style="padding:10px 0;border-bottom:1px solid #F3E3B8;text-align:right;vertical-align:top;white-space:nowrap">
@@ -46,7 +45,7 @@ export const POST = createInquiryHandler<OrderInquiry>({
           "Pickup",
           table(row("Fulfillment", d.fulfillment) + row("Preferred pickup date", d.pickupDate) + row("Preferred pickup time", d.pickupTime) + row("Event date", d.eventDate)),
         ) +
-        section("Selected products & custom mixes", itemsHtml(d)) +
+        section("Selected flavors", itemsHtml(d)) +
         section("Special instructions", d.instructions ? `<p style="white-space:pre-wrap">${esc(d.instructions)}</p>` : "") +
         `<p style="margin-top:24px;padding:12px;background:#FFF5DF;border-radius:10px;font-size:13px">Reference <strong>${esc(ref)}</strong>. Reply to this email to reach the customer directly. Remember to confirm availability, pricing, and pickup before requesting payment via Cash App.</p>`,
     ),
