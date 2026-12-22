@@ -11,7 +11,7 @@ import { business, links } from "@/data/business";
 import { InstagramIcon } from "./icons";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className }: { className?: string; light?: boolean }) {
+export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center", className)}>
       <Image
@@ -21,8 +21,24 @@ export function Logo({ className }: { className?: string; light?: boolean }) {
         height={256}
         className="h-14 w-14 rounded-full shadow-md sm:h-16 sm:w-16"
         priority
+        draggable={false}
       />
     </span>
+  );
+}
+
+/** The whole logo (plus a little space around it) returns to the top of the home page. */
+export function LogoLink({ className, onClick }: { className?: string; onClick?: () => void }) {
+  return (
+    <Link
+      href="/"
+      onClick={onClick}
+      draggable={false}
+      aria-label="Kettle King of Nevada — back to top"
+      className={cn("relative z-10 -ml-3 flex shrink-0 cursor-pointer items-center px-3 select-none", className)}
+    >
+      <Logo />
+    </Link>
   );
 }
 
@@ -89,9 +105,7 @@ export function Navigation() {
         )}
       >
         <nav className="container-kk flex h-[72px] items-center justify-between gap-4" aria-label="Main">
-          <Link href="/#home" aria-label="Kettle King of Nevada — home" className="shrink-0">
-            <Logo />
-          </Link>
+          <LogoLink className="h-full" />
 
           <ul className="hidden items-center gap-0.5 xl:flex">
             {navLinks.map((l) => (
@@ -134,7 +148,7 @@ export function Navigation() {
           >
             <div className="awning h-10 w-full shrink-0" aria-hidden="true" />
             <div className="container-kk flex items-center justify-between py-4">
-              <Logo light />
+              <LogoLink onClick={() => setOpen(false)} />
               <button className="grid h-11 w-11 place-items-center rounded-full border-2 border-cream/60" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X className="h-5 w-5" />
               </button>
