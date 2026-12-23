@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { faqs } from "@/data/faq";
+import { faqs as baseFaqs, onlineFaqAnswers } from "@/data/faq";
 import { SectionHeading } from "./ui";
 import { cn } from "@/lib/utils";
 
-export function FAQ() {
+export function FAQ({ online = false }: { online?: boolean }) {
+  const faqs = online ? baseFaqs.map((f) => ({ ...f, a: onlineFaqAnswers[f.q] ?? f.a })) : baseFaqs;
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="bg-cream py-20 sm:py-28">

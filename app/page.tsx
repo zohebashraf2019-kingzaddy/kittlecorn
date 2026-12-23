@@ -5,6 +5,7 @@ import { FundraiserTeaser } from "@/components/FundraiserTeaser";
 import { EventCalendar } from "@/components/EventCalendar";
 import { AboutSection } from "@/components/AboutSection";
 import { Gallery } from "@/components/Gallery";
+import { checkoutMode } from "@/lib/server/checkout";
 import { FAQ } from "@/components/FAQ";
 import { ContactSection } from "@/components/ContactSection";
 
@@ -23,7 +24,7 @@ export default function HomePage() {
       <EventCalendar initialNow={now} />
       <AboutSection />
       <Gallery />
-      <FAQ />
+      <FAQ online={checkoutMode() !== "request"} />
       <ContactSection />
     </>
   );

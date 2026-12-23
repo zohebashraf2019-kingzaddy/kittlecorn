@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { checkoutMode } from "@/lib/server/checkout";
 import { business } from "@/data/business";
 
 export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
@@ -17,7 +18,10 @@ export default function PrivacyPage() {
         <h2 className="font-display text-2xl font-black text-ink">How we use it</h2>
         <p>We use your information only to communicate about your request. We do not sell your information. Inquiry emails are delivered through a third-party email service provider.</p>
         <h2 className="font-display text-2xl font-black text-ink">Payments</h2>
-        <p>Payments are made separately through Cash App after we confirm your order. We never ask for card numbers on this website.</p>
+        <p>
+          {checkoutMode() !== "request" && "Online checkout payments are handled by Square on Square's own page. We send Square your name, phone number, email, order, and pickup details to process the order. "}
+          For order requests, payment is made separately through Cash App after we confirm your order. We never ask for card numbers on this website.
+        </p>
         <h2 className="font-display text-2xl font-black text-ink">Contact</h2>
         <p>Questions about privacy? Email {business.email} or call {business.phoneDisplay}.</p>
       </div>

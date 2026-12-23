@@ -47,3 +47,9 @@ export const faqs: { q: string; a: string }[] = [
     a: `Please contact Kettle King directly at ${business.phoneDisplay} or ${business.email} before ordering if you have allergies or dietary questions. Ingredient and allergen details are provided directly by the business.`,
   },
 ];
+
+/** Used instead of the answers above while online checkout is on. */
+export const onlineFaqAnswers: Record<string, string> = {
+  "How do I place an order?": `Add your favorite flavors to your bag and check out online, or call or text ${business.phoneDisplay}. For bulk orders, events, or delivery, send an order request instead. Kettle King will contact you to confirm the pickup time and place.`,
+  "How can I pay for my order?": `Pay securely through Square at checkout. If you sent an order request instead, wait for Kettle King to confirm your total, then pay with Cash App at ${business.cashAppHandle}.`,
+};

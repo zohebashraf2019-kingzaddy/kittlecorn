@@ -56,7 +56,7 @@ export function BagLine({ item, compact = false }: { item: BagItem; compact?: bo
   );
 }
 
-export function BagTotals({ items }: { items: BagItem[] }) {
+export function BagTotals({ items, online = false }: { items: BagItem[]; online?: boolean }) {
   const t = bagTotals(items);
   return (
     <div className="rounded-2xl bg-cream p-4 text-sm">
@@ -84,7 +84,7 @@ export function BagTotals({ items }: { items: BagItem[] }) {
       <p className="mt-2 text-xs font-semibold text-caramel">
         Buying in person at an event? It&apos;s {bagPricing.eventDeal.qty} bags for {money(bagPricing.eventDeal.price)}.
       </p>
-      <p className="mt-1 text-xs text-ink/60">Final total confirmed by Kettle King before any payment.</p>
+      {!online && <p className="mt-1 text-xs text-ink/60">Final total confirmed by Kettle King before any payment.</p>}
     </div>
   );
 }
@@ -104,7 +104,8 @@ export function CashAppNotice() {
   );
 }
 
-export function ShoppingBag() {
+/** `online` is true when checkout is on (Square connected, or the demo). */
+export function ShoppingBag({ online = false }: { online?: boolean }) {
   const { items, isOpen, closeBag, clear, hydrated } = useBag();
 
   useEffect(() => {
@@ -171,11 +172,17 @@ export function ShoppingBag() {
 
             {hydrated && items.length > 0 && (
               <div className="space-y-3 border-t border-gold/30 bg-popcorn px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                <BagTotals items={items} />
-                <Link href="/order" onClick={closeBag} className="btn-royal w-full" data-pop>
-                  SEND MY ORDER REQUEST
+                <BagTotals items={items} online={online} />
+                <Link href={online ? "/checkout" : "/order"} onClick={closeBag} className="btn-royal w-full" data-pop>
+                  {online ? "CHECKOUT" : "SEND MY ORDER REQUEST"}
                 </Link>
-                <CashAppNotice />
+                {online ? (
+                  <Link href="/order" onClick={closeBag} className="block text-center text-sm font-semibold underline underline-offset-2">
+                    Bulk, event, or delivery? Send a request
+                  </Link>
+                ) : (
+                  <CashAppNotice />
+                )}
                 <button onClick={clear} className="w-full text-center text-xs font-semibold text-ink/50 underline-offset-2 hover:text-royal hover:underline">
                   Clear bag
                 </button>

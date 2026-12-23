@@ -60,6 +60,32 @@ export const orderInquirySchema = z.object({
 });
 export type OrderInquiry = z.infer<typeof orderInquirySchema>;
 
+/** Preferred pickup times at online checkout (Pacific). */
+export const pickupWindows = [
+  { id: "morning", label: "Morning", time: "10:00" },
+  { id: "afternoon", label: "Afternoon", time: "14:00" },
+  { id: "evening", label: "Evening", time: "17:00" },
+] as const;
+
+const checkoutFields = z.object({
+  fullName: z.string().trim().min(2, "Please enter your full name").max(80),
+  phone,
+  email: z.email("Please enter a valid email address").max(120),
+  pickup: z.enum(["local", "event"]),
+  pickupDate: optionalText(10),
+  pickupWindow: z.enum(["morning", "afternoon", "evening"]),
+  eventId: optionalText(80),
+  notes: optionalText(300),
+  ...spamFields,
+});
+const needsDate = (d: { pickup: string; pickupDate?: string }) => d.pickup === "event" || Boolean(d.pickupDate);
+const dateError = { path: ["pickupDate"], message: "Please choose a pickup date" };
+
+export const checkoutFormSchema = checkoutFields.refine(needsDate, dateError);
+export type CheckoutFormValues = z.infer<typeof checkoutFormSchema>;
+export const checkoutSchema = checkoutFields.extend({ items: z.array(bagItemSchema).min(1).max(50) }).refine(needsDate, dateError);
+export type CheckoutOrder = z.infer<typeof checkoutSchema>;
+
 export const fundraiserSchema = z.object({
   organization: z.string().trim().min(2, "Organization name is required").max(120),
   contactName: z.string().trim().min(2, "Contact person is required").max(80),

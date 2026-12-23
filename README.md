@@ -128,9 +128,22 @@ Images live in `/public/images/{logo,flavors,products,events,gallery,promotions,
 
 ## 💳 Payments
 
-Today: customers send an inquiry → Kettle King confirms total → customer pays via **Cash App** (`$kettlekingofnevada`). Nothing is ever auto-marked as paid.
+**Online checkout** (`/checkout`) runs in one of three modes, chosen automatically in `lib/server/checkout.ts`:
 
-`lib/payments.ts` is a provider registry ready for Stripe, Square, Apple Pay and Google Pay: add a provider, create a server route with secret keys from env vars, and mark orders paid only from a verified webhook.
+| Mode | When | What happens |
+| --- | --- | --- |
+| Square | `SQUARE_ACCESS_TOKEN` + `SQUARE_LOCATION_ID` set | Customer pays on Square's hosted page |
+| Demo | No Square keys, on a Vercel preview, in local development, or with `CHECKOUT_DEMO=true` | Full flow, clearly labeled, no money and no order |
+| Request | Live site without Square keys | Checkout hidden, order request form used instead |
+
+**Connecting Square**
+1. In the [Square Developer Console](https://developer.squareup.com/apps), the owner creates an app and invites you or adds the keys to Vercel themselves.
+2. Test first: add the **Sandbox** access token and location ID with `SQUARE_ENVIRONMENT=sandbox`.
+3. Under **Webhooks**, subscribe `https://YOUR-DOMAIN/api/webhooks/square` to `payment.created` and `payment.updated`. Copy its signature key to `SQUARE_WEBHOOK_SIGNATURE_KEY`.
+4. Set `NEXT_PUBLIC_SITE_URL` to the live domain, plus the Resend variables, so paid-order emails go out.
+5. Place a sandbox order. Then switch to the **Production** token, location, webhook key and `SQUARE_ENVIRONMENT=production`, redeploy, and make one small real order and refund it.
+
+Prices are worked out on the server from `data/flavors.ts`. Orders and refunds are managed in the Square Dashboard. Order requests still end in Cash App after the owner confirms.
 
 ---
 

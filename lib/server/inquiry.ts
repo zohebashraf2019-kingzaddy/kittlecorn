@@ -13,10 +13,10 @@ const MAX_PER_WINDOW = 5;
 const hits = new Map<string, number[]>();
 const recentKeys = new Map<string, { ref: string; at: number }>();
 
-function rateLimited(key: string) {
+export function rateLimited(key: string, max = MAX_PER_WINDOW) {
   const now = Date.now();
   const list = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (list.length >= MAX_PER_WINDOW) {
+  if (list.length >= max) {
     hits.set(key, list);
     return true;
   }
@@ -26,7 +26,7 @@ function rateLimited(key: string) {
   return false;
 }
 
-function clientIp(req: NextRequest) {
+export function clientIp(req: NextRequest) {
   return (
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     req.headers.get("x-real-ip") ||

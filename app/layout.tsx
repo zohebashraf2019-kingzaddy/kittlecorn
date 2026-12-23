@@ -18,6 +18,7 @@ import { Toasts } from "@/components/Toasts";
 import { PopBurst } from "@/components/PopBurst";
 import { HashScroll } from "@/components/HashScroll";
 import { StructuredData } from "@/components/StructuredData";
+import { checkoutMode } from "@/lib/server/checkout";
 import { business } from "@/data/business";
 import { siteUrl } from "@/lib/site";
 
@@ -84,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
           <MobileNav />
-          <ShoppingBag />
+          <ShoppingBag online={checkoutMode() !== "request"} />
           <Toasts />
           <PopBurst />
           <HashScroll />
