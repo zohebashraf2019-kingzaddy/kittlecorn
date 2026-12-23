@@ -5,9 +5,9 @@
  */
 export const owner = {
   name: "",
-  role: "Owner, Kettle King of Nevada",
+  role: "The family behind Kettle King of Nevada",
   /** One string per paragraph. */
   bio: [] as string[],
   /** Photo in /public, e.g. "/images/about/owner.webp". */
-  photo: "",
+  photo: "/images/about/kettle-king-family.webp",
 };

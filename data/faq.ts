@@ -1,5 +1,5 @@
 import { business } from "./business";
-import { menuFlavors } from "./flavors";
+import { bagPricing, menuFlavors } from "./flavors";
 
 export const faqs: { q: string; a: string }[] = [
   {
@@ -9,6 +9,10 @@ export const faqs: { q: string; a: string }[] = [
   {
     q: "What flavors do you offer?",
     a: `Our menu has ${menuFlavors.length} flavors: ${menuFlavors.map((f) => f.name).join(", ")}.`,
+  },
+  {
+    q: "How much is a bag?",
+    a: `Each ${bagPricing.size} is $${bagPricing.price}. If you buy at one of our events, it's ${bagPricing.eventDeal.qty} bags for $${bagPricing.eventDeal.price}. Prices are a flat rate, with no sales tax added.`,
   },
   {
     q: "Where can I pick up my order?",
@@ -24,7 +28,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How does the fundraising program work?",
-    a: "Kettle King partners with schools, teams, churches, clubs, and nonprofits. Your organization earns a flat 45% of every bag sold. Start with the fundraiser form or call/text to plan the details.",
+    a: "Kettle King partners with schools, teams, churches, clubs, and nonprofits. Your organization earns a flat 45% of every bag sold, with no upfront deposit. Schedule a kickoff and tasting, sell for 2–3 weeks, then send in your orders and schedule delivery. Start with the fundraiser form or call/text to plan the details.",
   },
   {
     q: "Where can I find your next pop-up event?",

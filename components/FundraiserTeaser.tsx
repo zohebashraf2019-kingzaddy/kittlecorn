@@ -21,6 +21,7 @@ export function FundraiserTeaser() {
             </span>
           </div>
           <p className="mt-4 max-w-lg text-lg">{fundraising.statement} Schools, teams, churches, clubs, and nonprofits across Northern Nevada.</p>
+          <p className="mt-3 max-w-lg font-gazette text-lg italic">We&apos;ve popped for {fundraising.pastGroups.map((g) => g.name).join(", ").replace(/, ([^,]*)$/, ", and $1")}.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/fundraisers" className="btn bg-ink text-cream hover:bg-burgundy" data-pop>
               Explore the Fundraising Program <ArrowRight className="h-4 w-4" />

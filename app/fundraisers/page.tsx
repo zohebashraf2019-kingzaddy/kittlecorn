@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { Check, Download, Phone } from "lucide-react";
 import { fundraising } from "@/data/fundraisers";
 import { business, links } from "@/data/business";
 import { FundraisingCalculator, AnimatedNumber } from "@/components/FundraisingCalculator";
@@ -58,7 +58,7 @@ export default function FundraisersPage() {
                 Kettle King is a small family business helping local groups reach their fundraising goals with delicious gourmet kettle corn. Great snacks. Simple sales. Big rewards.
               </p>
               <p className="mt-3 font-oldstyle text-[17px] leading-relaxed">
-                Supporters pick from crowd-favorite flavors like Classic Kettle, Caramel, Chile Lime, and Strawberry Cheesecake — and your organization earns a flat 45% of every bag sold.
+                Supporters pick from crowd-favorite flavors like Classic Kettle, Caramel, Chile Lime, and Churro — and your organization earns a flat 45% of every bag sold.
               </p>
             </div>
             <div>
@@ -79,9 +79,9 @@ export default function FundraisersPage() {
         {/* How it works */}
         <section className="py-6" aria-labelledby="how">
           <h2 id="how" className="text-center font-gazette text-4xl font-black uppercase">How It Works</h2>
-          <div className="mt-6 grid gap-0 border-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-0 border-2 border-ink md:grid-cols-3">
             {fundraising.steps.map((s, i) => (
-              <Reveal key={s.title} delay={i * 0.06} className="border-ink p-5 sm:border-r-2 sm:last:border-r-0 lg:[&:nth-child(2)]:border-r-2">
+              <Reveal key={s.title} delay={i * 0.06} className="border-ink p-5 max-md:border-b-2 max-md:last:border-b-0 md:border-r-2 md:last:border-r-0">
                 <p className="font-gazette text-5xl font-black text-royal">{i + 1}</p>
                 <p className="mt-1 font-gazette text-xl font-black uppercase">{s.title}</p>
                 <p className="mt-1 font-oldstyle">{s.text}</p>
@@ -90,13 +90,73 @@ export default function FundraisersPage() {
           </div>
         </section>
 
+        <section className="grid gap-8 pb-6 lg:grid-cols-[1fr_1fr]" aria-labelledby="why">
+          <Reveal className="flex flex-col justify-center border-2 border-ink bg-[#fffaf0] p-6 sm:p-8">
+            <h2 id="why" className="font-gazette text-3xl font-black uppercase">Why Choose Kettle King?</h2>
+            <ul className="mt-5 space-y-3 font-oldstyle text-xl">
+              {fundraising.reasons.map((r) => (
+                <li key={r} className="flex items-start gap-2">
+                  <Check className="mt-1 h-5 w-5 shrink-0 text-royal" /> {r}
+                </li>
+              ))}
+            </ul>
+            <dl className="mt-7 grid grid-cols-2 border-2 border-ink text-center">
+              {fundraising.bagPrices.map((b) => (
+                <div key={b.size} className="border-ink p-5 last:border-l-2">
+                  <dt className="font-oldstyle text-sm font-bold tracking-wider uppercase">{b.size}</dt>
+                  <dd className="font-gazette text-6xl font-black text-royal">${b.price}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 font-oldstyle text-lg">
+              <strong>Payment details:</strong> {fundraising.payment}
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className="flex flex-col border-2 border-ink bg-ink p-6 text-newsprint sm:p-8">
+            <Image src="/images/promotions/fundraiser-trailer.webp" alt="Red Kettle King trailer reading: We do fundraisers, 775-895-0896" width={1448} height={1600} sizes="(min-width:1024px) 500px, 90vw" className="mb-6 aspect-[16/9] w-full border-4 border-newsprint object-cover object-[50%_32%]" />
+
+            <h2 className="font-gazette text-3xl font-black uppercase">Get the Fundraiser Packet</h2>
+            <p className="mt-3 font-oldstyle text-lg">Everything your group needs to get going: how it works, the flavor sheet to show supporters, and the order form for your sellers.</p>
+            <div className="mt-5 flex flex-col gap-3">
+              <a href={fundraising.packet} download className="btn-royal w-full">
+                <Download className="h-4 w-4" /> Download the full packet (PDF)
+              </a>
+              <a href={fundraising.orderForm} download className="btn w-full border-2 border-newsprint text-newsprint hover:bg-newsprint hover:text-ink">
+                <Download className="h-4 w-4" /> Order form only (PDF)
+              </a>
+            </div>
+          </Reveal>
+        </section>
+
+        <Rule double />
+
+        {/* Past fundraisers */}
+        <section className="grid items-center gap-8 py-8 lg:grid-cols-[1.2fr_0.8fr]" aria-labelledby="past">
+          <div>
+            <h2 id="past" className="font-gazette text-4xl font-black uppercase sm:text-5xl">Groups We&apos;ve Popped For</h2>
+            <div className="mt-6 divide-y-2 divide-ink border-y-2 border-ink">
+              {fundraising.pastGroups.map((g) => (
+                <div key={g.name} className="py-4">
+                  <p className="font-oldstyle text-xs font-bold tracking-[0.2em] text-royal uppercase">{g.kind}</p>
+                  <p className="font-gazette text-3xl font-black">{g.name}</p>
+                  <p className="font-oldstyle text-lg">{g.text}</p>
+                </div>
+              ))}
+            </div>
+            <a href="#start" className="btn mt-6 bg-ink text-cream hover:bg-burgundy">Start your fundraiser</a>
+          </div>
+          <Reveal className="mx-auto w-full max-w-sm rotate-1 border-[6px] border-[#fffaf0] shadow-[10px_10px_0_#171310]">
+            <Image src="/images/promotions/cougars-fundraiser.webp" alt="Cougars 9U Football fundraiser flyer with Kettle King: Popping with a Purpose" width={1212} height={1600} sizes="(min-width:1024px) 384px, 90vw" className="h-auto w-full" />
+          </Reveal>
+        </section>
+
         <Rule double />
 
         {/* Calculator */}
         <section id="calculator" className="scroll-mt-28 py-8" aria-labelledby="calc-h">
           <h2 id="calc-h" className="text-center font-gazette text-4xl font-black uppercase sm:text-5xl">The Fundraising Calculator</h2>
           <p className="mx-auto mt-2 max-w-2xl text-center font-oldstyle text-lg italic">
-            Plug in your numbers to estimate what your group could earn. Example: 50 participants × 10 bags × $10 illustrative price = 500 bags, $5,000 in sales, $2,250 for your organization.
+            Plug in your numbers to estimate what your group could earn. Example: 50 participants × 10 bags × $12 half gallon bags = 500 bags, $6,000 in sales, $2,700 for your organization.
           </p>
           <div className="mt-8">
             <FundraisingCalculator />

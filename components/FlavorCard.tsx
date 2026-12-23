@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Eye, ShoppingBag, X } from "lucide-react";
-import { popcornPhoto, type Flavor } from "@/data/flavors";
+import { bagPricing, popcornPhoto, type Flavor } from "@/data/flavors";
 import { useBag } from "./BagProvider";
 import { FlavorBag } from "./popcorn/FlavorBag";
 import { HeatMeter, Modal, QtyStepper } from "./ui";
@@ -12,7 +12,10 @@ import { money } from "@/lib/utils";
 
 function PriceLine({ flavor }: { flavor: Flavor }) {
   return flavor.price != null ? (
-    <span className="font-bold">{money(flavor.price)}</span>
+    <span className="text-right leading-tight">
+      <span className="block font-display text-2xl font-black text-royal">{money(flavor.price)}</span>
+      <span className="block text-xs font-semibold text-ink/60">{bagPricing.size}</span>
+    </span>
   ) : (
     <span className="text-xs font-semibold text-caramel">Price confirmed upon request</span>
   );
@@ -115,7 +118,7 @@ export function FlavorDetails({ flavor, open, onClose }: { flavor: Flavor; open:
           <p className="mt-4 text-xs text-ink/60">Ingredient or allergen questions? Please contact Kettle King directly before ordering.</p>
           <div className="mt-5 flex items-center justify-between">
             <QtyStepper value={qty} onChange={setQty} />
-            {flavor.price != null ? <span className="font-bold">{money(flavor.price)}</span> : <span className="text-xs font-semibold text-caramel">Price confirmed upon request</span>}
+            <PriceLine flavor={flavor} />
           </div>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <button

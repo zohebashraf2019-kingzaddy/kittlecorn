@@ -1,7 +1,8 @@
 /**
  * FUNDRAISING PROGRAM
  * `profitShare` comes from the official Kettle King Gazette flyer (45% flat).
- * `examplePricePerBag` is ONLY an illustrative calculator default — not a set price.
+ * Steps, terms and bag prices come from the "Fundraising with Kettle King" sheet
+ * and order form. If they change, also update print/fundraiser-packet.html.
  */
 export const fundraising = {
   profitShare: 0.45,
@@ -11,7 +12,7 @@ export const fundraising = {
   calculatorDefaults: {
     participants: 50,
     bagsPerParticipant: 10,
-    examplePricePerBag: 10,
+    examplePricePerBag: 12,
   },
   organizations: [
     "Schools",
@@ -30,10 +31,23 @@ export const fundraising = {
     "Community Organizations",
     "Clubs",
   ],
-  steps: [
-    { title: "Reach Out", text: "Call, text, or send the form with your group, timeline, and goal." },
-    { title: "Plan Together", text: "Kettle King confirms flavors, pricing, and how orders will be collected." },
-    { title: "Sell & Share", text: "Your supporters pick their favorite flavors — easy sales, real snacks." },
-    { title: "Earn 45%", text: "Your organization earns 45% of every bag sold." },
+  bagPrices: [
+    { size: "Half gallon", price: 12 },
+    { size: "Gallon", price: 18 },
   ],
+  steps: [
+    { title: "Kickoff & Tasting", text: "Schedule your start date along with a complimentary tasting to build excitement and hand out flyers." },
+    { title: "Sell, Sell, Sell!", text: "Run your fundraiser for 2–3 weeks and watch the orders roll in." },
+    { title: "Submit Orders & Delivery", text: "Send in your orders using our easy spreadsheet, then schedule delivery (typically within 2–3 weeks). Orders arrive clearly labeled and organized." },
+  ],
+  reasons: ["No upfront deposit", "100% all-inclusive program with no hidden fees", "A true 45% profit for your organization"],
+  payment: "Payment is due in full at delivery. Cash or card accepted (3.5% processing fee for card payments).",
+  /** Groups Kettle King has already popped for. */
+  pastGroups: [
+    { name: "Cal Ripken", kind: "Youth baseball", text: "Kettle corn sales in support of local Cal Ripken baseball." },
+    { name: "Pop Warner", kind: "Youth football", text: "Kettle corn sales in support of local Pop Warner football." },
+    { name: "Cold Springs Church", kind: "Church youth", text: "Helped the kids earn money for summer camp." },
+  ],
+  packet: "/downloads/kettle-king-fundraiser-packet.pdf",
+  orderForm: "/downloads/kettle-king-fundraiser-order-form.pdf",
 } as const;

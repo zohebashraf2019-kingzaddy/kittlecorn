@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarPlus, ChevronLeft, ChevronRight, Clock, MapPin, Navigation, PartyPopper, ShoppingBag } from "lucide-react";
+import { bagPricing } from "@/data/flavors";
 import { pastEventHighlights, TIMEZONE } from "@/data/events";
 import { dayKey, directionsUrl, downloadIcs, eventDate, eventDays, eventTime, googleCalendarUrl, splitEvents } from "@/lib/events";
 import { EventInquiryForm } from "./forms/EventInquiryForm";
 import { Reveal, SectionHeading } from "./ui";
-import { cn } from "@/lib/utils";
+import { cn, money } from "@/lib/utils";
 
 const laParts = (d: Date) => {
   const p = new Intl.DateTimeFormat("en-US", { timeZone: TIMEZONE, year: "numeric", month: "numeric" }).formatToParts(d);
@@ -175,6 +176,17 @@ export function EventCalendar({ initialNow }: { initialNow: number }) {
                 </article>
               </Reveal>
             ))}
+            <div className="overflow-hidden rounded-[28px] border border-gold/40 bg-white shadow-soft">
+              <Image src="/images/gallery/crown-booth.webp" alt="Kettle King booth with a wall of kettle corn bags and a golden crown on the table" width={1600} height={1453} sizes="(min-width:1024px) 700px, 100vw" className="aspect-[16/9] w-full object-cover" />
+              <div className="bg-royal px-5 py-4 text-center text-cream">
+                <p className="font-display text-2xl font-black">
+                  Event deal: {bagPricing.eventDeal.qty} bags for {money(bagPricing.eventDeal.price)}
+                </p>
+                <p className="text-sm text-cream/85">
+                  {money(bagPricing.price)} for one {bagPricing.size}. Find us at a pop-up to save.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="space-y-5 lg:sticky lg:top-24 lg:self-start">

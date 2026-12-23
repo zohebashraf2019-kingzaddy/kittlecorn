@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { FLAVORS_PREVIEW_COUNT, filterLabels, menuFlavors, type FlavorFilter } from "@/data/flavors";
+import { FLAVORS_PREVIEW_COUNT, bagPricing, filterLabels, menuFlavors, type FlavorFilter } from "@/data/flavors";
 import { FlavorCard } from "./FlavorCard";
 import { SectionHeading } from "./ui";
-import { cn } from "@/lib/utils";
+import { cn, money } from "@/lib/utils";
 
 export function FlavorMenu() {
   const [filter, setFilter] = useState<"all" | FlavorFilter>("all");
@@ -36,6 +36,19 @@ export function FlavorMenu() {
             </>
           }
         />
+
+        <div className="mx-auto mt-8 flex max-w-2xl flex-col overflow-hidden rounded-[28px] border-2 border-gold bg-white text-center shadow-soft sm:flex-row">
+          <p className="flex-1 px-6 py-4">
+            <span className="block font-display text-3xl font-black text-royal">{money(bagPricing.price)}</span>
+            <span className="text-sm font-semibold text-ink/75">Every {bagPricing.size}</span>
+          </p>
+          <p className="flex-1 bg-royal px-6 py-4 text-cream">
+            <span className="block font-display text-3xl font-black">
+              {bagPricing.eventDeal.qty} for {money(bagPricing.eventDeal.price)}
+            </span>
+            <span className="text-sm font-semibold">When you buy at an event</span>
+          </p>
+        </div>
 
         <div className="no-scrollbar -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="tablist" aria-label="Filter flavors">
           {filterLabels.map((f) => (

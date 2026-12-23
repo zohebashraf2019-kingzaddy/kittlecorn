@@ -1,4 +1,4 @@
-import { getFlavor } from "@/data/flavors";
+import { bagPricing, getFlavor } from "@/data/flavors";
 import type { BagItem } from "./types";
 
 export function cn(...c: (string | false | null | undefined)[]) {
@@ -37,5 +37,5 @@ export function bagTotals(items: BagItem[]) {
 
 export function describeItem(item: BagItem): { title: string; lines: string[] } {
   const f = getFlavor(item.flavorId);
-  return { title: f?.name ?? item.flavorId, lines: f ? [f.category] : [] };
+  return { title: f?.name ?? item.flavorId, lines: f ? [`${f.category} · ${bagPricing.size}`] : [] };
 }

@@ -7,8 +7,8 @@
  *   {id}.webp      → the popcorn close-up in the details window
  *
  *  - `available` → set to false to hide a flavor everywhere.
- *  - `price`     → leave `null` until the owner confirms it. The site then
- *                  shows "Price confirmed upon request".
+ *  - `price`     → every bag uses `bagPricing.price`. Set a number for a special
+ *                  price, or `null` to show "Price confirmed upon request".
  *  - `heat`      → 0 none · 1 mild · 2 medium · 3 hot (a guide, not a promise)
  */
 
@@ -28,6 +28,14 @@ export interface Flavor {
   available: boolean;
   price: number | null;
 }
+
+/** Confirmed by the owner. Change prices here and the whole site updates. */
+export const bagPricing = {
+  size: "½ gallon bag",
+  price: 12,
+  /** In-person offer at pop-up events only, never applied to online requests. */
+  eventDeal: { qty: 2, price: 20 },
+} as const;
 
 export const filterLabels: { id: "all" | FlavorFilter; label: string }[] = [
   { id: "all", label: "All Flavors" },
@@ -51,7 +59,7 @@ export const flavors: Flavor[] = [
     swatch: "#F2C94C",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "caramel",
@@ -63,7 +71,7 @@ export const flavors: Flavor[] = [
     swatch: "#A85C24",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "fruity",
@@ -75,7 +83,7 @@ export const flavors: Flavor[] = [
     swatch: "#E85D9B",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "chicago-mix",
@@ -87,7 +95,7 @@ export const flavors: Flavor[] = [
     swatch: "#E07A1F",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "dill-pickle",
@@ -99,7 +107,7 @@ export const flavors: Flavor[] = [
     swatch: "#7FAF3A",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "chile-lime",
@@ -111,7 +119,7 @@ export const flavors: Flavor[] = [
     swatch: "#D9322A",
     heat: 2,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "churro",
@@ -123,7 +131,7 @@ export const flavors: Flavor[] = [
     swatch: "#9C5A2B",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "white-cheddar",
@@ -135,7 +143,7 @@ export const flavors: Flavor[] = [
     swatch: "#D9CFA8",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "jalapeno-cheddar",
@@ -147,7 +155,7 @@ export const flavors: Flavor[] = [
     swatch: "#5E9A2C",
     heat: 1,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "cheddar",
@@ -159,7 +167,7 @@ export const flavors: Flavor[] = [
     swatch: "#F28A16",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
   {
     id: "strawberry-cheesecake",
@@ -171,7 +179,7 @@ export const flavors: Flavor[] = [
     swatch: "#EC6F98",
     heat: 0,
     available: true,
-    price: null,
+    price: bagPricing.price,
   },
 ];
 

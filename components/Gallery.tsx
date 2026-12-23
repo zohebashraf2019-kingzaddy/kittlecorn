@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Play, X, ZoomIn, ZoomOut } from "lucide-react";
-import { galleryItems } from "@/data/gallery";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Play, X, ZoomIn, ZoomOut } from "lucide-react";
+import { GALLERY_PREVIEW_COUNT, galleryItems } from "@/data/gallery";
 import { business } from "@/data/business";
 import { InstagramIcon } from "./icons";
 import { Reveal, SectionHeading } from "./ui";
@@ -96,6 +96,12 @@ function Lightbox({ index, onClose, onNav }: { index: number; onClose: () => voi
 
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const shown = expanded ? galleryItems : galleryItems.slice(0, GALLERY_PREVIEW_COUNT);
+  const toggle = () => {
+    if (expanded) document.getElementById("gallery")?.scrollIntoView({ block: "start" });
+    setExpanded((e) => !e);
+  };
   const nav = useCallback((d: 1 | -1) => setOpen((i) => (i === null ? i : (i + d + galleryItems.length) % galleryItems.length)), []);
   const close = useCallback(() => setOpen(null), []);
 
@@ -104,7 +110,7 @@ export function Gallery() {
       <div className="container-kk">
         <SectionHeading eyebrow="Gallery" title={<>Life Behind <span className="text-royal">the Pop</span></>} sub="Our flavors up close, the bags they come in, and the King out and about." />
         <div className="mt-12 columns-2 gap-4 md:columns-3 lg:columns-4 [&>*]:mb-4">
-          {galleryItems.map((g, i) => (
+          {shown.map((g, i) => (
             <Reveal key={g.id} delay={(i % 4) * 0.05} className="break-inside-avoid">
               <button onClick={() => setOpen(i)} className="group relative block w-full overflow-hidden rounded-3xl border border-gold/30 bg-cream text-left shadow-[0_10px_30px_-20px_rgba(59,29,5,0.6)]" aria-label={`Open ${g.caption}`}>
                 <Image
@@ -130,6 +136,22 @@ export function Gallery() {
             </Reveal>
           ))}
         </div>
+
+        {galleryItems.length > GALLERY_PREVIEW_COUNT && (
+          <div className="mt-8 text-center">
+            <button onClick={toggle} aria-expanded={expanded} className="btn-gold !px-8 !py-4 text-[15px]">
+              {expanded ? (
+                <>
+                  Show fewer <ChevronUp className="h-4 w-4" />
+                </>
+              ) : (
+                <>
+                  Click here to see more <ChevronDown className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
         <Reveal className="mt-14 flex flex-col items-center gap-4 rounded-[32px] bg-ink p-8 text-center text-cream sm:flex-row sm:justify-between sm:text-left">
           <div>

@@ -24,7 +24,7 @@ function itemsHtml(d: OrderInquiry) {
   const t = bagTotals(d.items);
   const totalLine =
     t.confirmed > 0
-      ? `<p style="margin:12px 0 0">Confirmed-price items: <strong>${money(t.confirmed)}</strong>${t.unpriced ? ` + ${t.unpriced} item(s) to be priced` : ""}</p>`
+      ? `<p style="margin:12px 0 0">${t.unpriced ? "Confirmed-price items" : "Flat-rate total"}: <strong>${money(t.confirmed)}</strong>${t.unpriced ? ` + ${t.unpriced} item(s) to be priced` : ""} (no sales tax added)</p>`
       : `<p style="margin:12px 0 0">All pricing to be confirmed by Kettle King.</p>`;
   return `<table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table>${totalLine}`;
 }

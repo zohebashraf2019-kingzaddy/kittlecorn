@@ -17,7 +17,7 @@ export function AboutSection() {
         <Reveal className="relative order-2 lg:order-1">
           <div className="relative mx-auto grid max-w-lg grid-cols-5 gap-4">
             <div className="col-span-3 overflow-hidden rounded-[28px] border-4 border-white shadow-soft">
-              <Image src="/images/video/commercial-caramel-pour.webp" alt="Golden caramel pouring over freshly popped kettle corn" width={1600} height={900} sizes="(min-width:1024px) 640px, 60vw" className="aspect-[3/4] h-full w-full object-cover object-[48%_50%]" />
+              <Image src="/images/gallery/reno-arch-booth.webp" alt="Kettle King booth beneath the Reno Arch" width={1600} height={1104} sizes="(min-width:1024px) 640px, 60vw" className="aspect-[3/4] h-full w-full object-cover object-[33%_50%]" />
             </div>
             <div className="col-span-2 flex flex-col gap-4 pt-12">
               <div className="overflow-hidden rounded-[24px] border-4 border-white bg-white shadow-soft">
@@ -73,10 +73,10 @@ export function AboutSection() {
 function OwnerCard() {
   const ready = Boolean(owner.name && owner.bio.length);
   return (
-    <Reveal className="mx-auto grid max-w-5xl items-center gap-8 rounded-[32px] border border-gold/40 bg-cream p-6 sm:p-10 md:grid-cols-[220px_1fr]">
-      <div className="relative mx-auto aspect-square w-48 overflow-hidden rounded-full border-4 border-gold bg-popcorn md:w-full">
+    <Reveal className="mx-auto grid max-w-5xl items-center gap-8 rounded-[32px] border border-gold/40 bg-cream p-6 sm:p-10 md:grid-cols-[320px_1fr]">
+      <div className="relative mx-auto aspect-[5/6] w-full max-w-xs overflow-hidden rounded-[28px] border-4 border-gold bg-popcorn">
         {owner.photo ? (
-          <Image src={owner.photo} alt={owner.name || "Owner of Kettle King of Nevada"} fill sizes="220px" className="object-cover" />
+          <Image src={owner.photo} alt={owner.name || "The family behind Kettle King of Nevada at their booth"} fill sizes="320px" className="object-cover" />
         ) : (
           <span className="grid h-full w-full place-items-center">
             <CrownIcon className="h-16 w-24" />
@@ -84,7 +84,7 @@ function OwnerCard() {
         )}
       </div>
       <div className="text-center md:text-left">
-        <h3 className="font-display text-3xl font-black sm:text-4xl">{ready ? owner.name : "Meet the Owner"}</h3>
+        <h3 className="font-display text-3xl font-black sm:text-4xl">{ready ? owner.name : "Meet the Family"}</h3>
         <p className="mt-1 font-semibold text-caramel">{owner.role}</p>
         {ready ? (
           <div className="mt-4 space-y-3 text-ink/80">

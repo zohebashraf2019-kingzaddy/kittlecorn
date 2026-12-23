@@ -97,7 +97,7 @@ export function FundraisingCalculator() {
           max={40}
           step={0.5}
           prefix="$"
-          hint="Editable example only — your actual price per bag is confirmed with Kettle King."
+          hint="Half gallon bags are $12 and gallon bags are $18."
         />
       </div>
 

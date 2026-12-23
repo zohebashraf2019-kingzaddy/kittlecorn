@@ -112,11 +112,15 @@ All business content lives in `/data`:
 },
 ```
 
-**Confirming a price**
+**Changing the bag price**
 ```ts
 // data/flavors.ts
-{ id: "caramel", ..., price: 8 }   // shows $8 instead of "Price confirmed upon request"
+export const bagPricing = { size: "½ gallon bag", price: 12, eventDeal: { qty: 2, price: 20 } }
 ```
+
+**Gallery** — `GALLERY_PREVIEW_COUNT` in `data/gallery.ts` sets how many show before "Click here to see more".
+
+**Fundraiser packet** — the PDFs in `public/downloads` are printed from `print/fundraiser-packet.html`.
 
 Images live in `/public/images/{logo,flavors,products,events,gallery,promotions,video}` and video in `/public/videos`.
 

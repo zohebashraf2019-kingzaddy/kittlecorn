@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag as BagIcon, Trash2, X } from "lucide-react";
 import { useBag } from "./BagProvider";
 import { FlavorBag } from "./popcorn/FlavorBag";
+import { bagPricing } from "@/data/flavors";
 import { bagTotals, describeItem, money, unitPrice } from "@/lib/utils";
 import type { BagItem } from "@/lib/types";
 import { activePaymentProviders } from "@/lib/payments";
@@ -65,12 +66,25 @@ export function BagTotals({ items }: { items: BagItem[] }) {
       </div>
       {t.confirmed > 0 && (
         <div className="mt-1 flex justify-between">
-          <span>Confirmed-price items</span>
+          <span>{t.unpriced > 0 ? "Confirmed-price items" : "Subtotal"}</span>
           <span className="font-bold">{money(t.confirmed)}</span>
         </div>
       )}
+      <div className="mt-1 flex justify-between">
+        <span>Sales tax</span>
+        <span className="font-bold">None added</span>
+      </div>
+      {t.unpriced === 0 && (
+        <div className="mt-2 flex items-baseline justify-between border-t border-gold/40 pt-2">
+          <span className="font-bold">Flat-rate total</span>
+          <span className="font-display text-2xl font-black text-royal">{money(t.confirmed)}</span>
+        </div>
+      )}
       {t.unpriced > 0 && <p className="mt-1 text-xs text-caramel">{t.unpriced} item(s): price confirmed upon request.</p>}
-      <p className="mt-2 text-xs text-ink/60">Final total confirmed by Kettle King before any payment.</p>
+      <p className="mt-2 text-xs font-semibold text-caramel">
+        Buying in person at an event? It&apos;s {bagPricing.eventDeal.qty} bags for {money(bagPricing.eventDeal.price)}.
+      </p>
+      <p className="mt-1 text-xs text-ink/60">Final total confirmed by Kettle King before any payment.</p>
     </div>
   );
 }

@@ -4,6 +4,30 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { SectionHeading, Reveal } from "./ui";
 
+const batches = [
+  { id: "batch-kettle-pour", caption: "Straight out of the kettle" },
+  { id: "batch-golden", caption: "Tossed by hand" },
+  { id: "batch-red-green", caption: "Color in every batch" },
+];
+
+/** Silent loop that only downloads and plays while it is on screen. */
+function BatchClip({ id, caption }: { id: string; caption: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.3 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <figure className="w-[70%] shrink-0 snap-center sm:w-auto">
+      <video ref={ref} src={`/videos/${id}.mp4`} poster={`/images/video/${id}.webp`} muted loop playsInline preload="none" onClick={(e) => (e.currentTarget.paused ? e.currentTarget.play() : e.currentTarget.pause())} aria-label={caption} className="aspect-[4/5] w-full cursor-pointer rounded-[24px] border-2 border-gold/70 bg-ink object-cover" />
+      <figcaption className="mt-3 text-center font-display text-lg font-black">{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function VideoShowcase() {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -72,6 +96,14 @@ export function VideoShowcase() {
             </div>
           </div>
         </Reveal>
+        <div className="mx-auto mt-14 max-w-5xl">
+          <p className="script text-center text-3xl text-champagne">Real batches, real kettle</p>
+          <div className="no-scrollbar -mx-5 mt-6 flex snap-x gap-4 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:px-0">
+            {batches.map((b) => (
+              <BatchClip key={b.id} {...b} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
