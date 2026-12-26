@@ -20,16 +20,14 @@ const Rule = ({ double = false }: { double?: boolean }) => <div className={doubl
 export default function FundraisersPage() {
   return (
     <div className="paper-grain bg-newsprint text-ink">
-      {/* Banner */}
-      <div className="border-b-4 border-gold">
-        <Image src="/images/promotions/reno-arch-banner.webp" alt="The Reno Arch: The Biggest Little City in the World" width={1752} height={1590} priority sizes="100vw" className="aspect-[5/4] w-full object-cover object-[50%_35%] sm:aspect-[2/1] sm:object-[50%_36%] lg:aspect-[2.2/1]" />
-        <div className="bg-royal text-cream">
-          <div className="container-kk flex max-w-6xl flex-col items-center gap-4 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
-            <div>
-              <p className="font-gazette text-2xl leading-tight font-black sm:text-3xl">Fundraisers for the Biggest Little City</p>
-              <p className="mt-1 text-cream/90">Your group keeps 45% of every bag sold.</p>
-            </div>
-            <a href="#start" className="btn-gold shrink-0">Start your fundraiser</a>
+      {/* Banner: the photo is 1168px wide, so it is capped at 580px to stay sharp on high-density screens */}
+      <div className="border-b-4 border-gold bg-royal text-cream">
+        <div className="container-kk grid max-w-6xl items-center gap-7 py-7 sm:py-10 lg:grid-cols-[580px_1fr] lg:gap-12">
+          <Image src="/images/promotions/reno-arch.webp" alt="The Reno Arch: The Biggest Little City in the World" width={1168} height={1000} priority sizes="(min-width:640px) 580px, 92vw" className="mx-auto h-auto w-full max-w-[580px] rounded-2xl border-4 border-gold" />
+          <div className="text-center lg:text-left">
+            <p className="font-gazette text-3xl leading-tight font-black sm:text-5xl">Fundraisers for the Biggest Little City</p>
+            <p className="mt-3 text-lg text-cream/90">Your group keeps 45% of every bag sold.</p>
+            <a href="#start" className="btn-gold mt-6">Start your fundraiser</a>
           </div>
         </div>
       </div>
