@@ -20,6 +20,19 @@ const Rule = ({ double = false }: { double?: boolean }) => <div className={doubl
 export default function FundraisersPage() {
   return (
     <div className="paper-grain bg-newsprint text-ink">
+      {/* Banner */}
+      <div className="border-b-4 border-gold">
+        <Image src="/images/promotions/reno-arch-banner.webp" alt="The Reno Arch: The Biggest Little City in the World" width={1752} height={1590} priority sizes="100vw" className="aspect-[5/4] w-full object-cover object-[50%_35%] sm:aspect-[2/1] sm:object-[50%_36%] lg:aspect-[2.2/1]" />
+        <div className="bg-royal text-cream">
+          <div className="container-kk flex max-w-6xl flex-col items-center gap-4 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
+            <div>
+              <p className="font-gazette text-2xl leading-tight font-black sm:text-3xl">Fundraisers for the Biggest Little City</p>
+              <p className="mt-1 text-cream/90">Your group keeps 45% of every bag sold.</p>
+            </div>
+            <a href="#start" className="btn-gold shrink-0">Start your fundraiser</a>
+          </div>
+        </div>
+      </div>
       <div className="container-kk max-w-6xl py-10 sm:py-14">
         {/* Masthead */}
         <header className="text-center">
