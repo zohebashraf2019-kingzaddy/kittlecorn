@@ -71,7 +71,7 @@ export function AboutSection() {
 }
 
 function OwnerCard() {
-  const ready = Boolean(owner.name && owner.bio.length);
+  const ready = owner.bio.length > 0;
   return (
     <Reveal className="mx-auto grid max-w-5xl items-center gap-8 rounded-[32px] border border-gold/40 bg-cream p-6 sm:p-10 md:grid-cols-[320px_1fr]">
       <div className="relative mx-auto aspect-[5/6] w-full max-w-xs overflow-hidden rounded-[28px] border-4 border-gold bg-popcorn">
@@ -84,13 +84,14 @@ function OwnerCard() {
         )}
       </div>
       <div className="text-center md:text-left">
-        <h3 className="font-display text-3xl font-black sm:text-4xl">{ready ? owner.name : "Meet the Family"}</h3>
+        <h3 className="font-display text-3xl font-black sm:text-4xl">{owner.name || "Meet the Family"}</h3>
         <p className="mt-1 font-semibold text-caramel">{owner.role}</p>
         {ready ? (
           <div className="mt-4 space-y-3 text-ink/80">
             {owner.bio.map((p) => (
               <p key={p}>{p}</p>
             ))}
+            {owner.tagline && <p className="script pt-2 text-2xl text-royal sm:text-3xl">{owner.tagline}</p>}
           </div>
         ) : (
           <>
