@@ -20,10 +20,10 @@ const Rule = ({ double = false }: { double?: boolean }) => <div className={doubl
 export default function FundraisersPage() {
   return (
     <div className="paper-grain bg-newsprint text-ink">
-      {/* Banner: the photo is 1168px wide, so it is capped at 580px to stay sharp on high-density screens */}
+      {/* Banner: the photo is 1315px wide, so it is capped at 580px to stay sharp on high-density screens */}
       <div className="border-b-4 border-gold bg-royal text-cream">
         <div className="container-kk grid max-w-6xl items-center gap-7 py-7 sm:py-10 lg:grid-cols-[580px_1fr] lg:gap-12">
-          <Image src="/images/promotions/reno-arch.webp" alt="The Reno Arch: The Biggest Little City in the World" width={1168} height={1000} priority sizes="(min-width:640px) 580px, 92vw" className="mx-auto h-auto w-full max-w-[580px] rounded-2xl border-4 border-gold" />
+          <Image src="/images/promotions/reno-arch-kettle-king.webp" alt="The Reno Arch with its sign reading The Kettle King of Nevada" width={1315} height={1196} priority sizes="(min-width:640px) 580px, 92vw" className="mx-auto h-auto w-full max-w-[580px] rounded-2xl border-4 border-gold" />
           <div className="text-center lg:text-left">
             <p className="font-gazette text-3xl leading-tight font-black sm:text-5xl">Fundraisers for the Biggest Little City</p>
             <p className="mt-3 text-lg text-cream/90">Your group keeps 45% of every bag sold.</p>
