@@ -65,8 +65,7 @@ export function Hero() {
           </motion.div>
 
           <motion.h1 {...fade(0.15)} className="mt-6 font-display text-[42px] leading-[0.92] font-black tracking-tight text-ink sm:text-6xl lg:text-[64px] xl:text-[76px]">
-            BOW DOWN TO
-            <span className="mt-1 block text-royal">
+            <span className="block text-royal">
               THE KING
               <br className="hidden sm:block" /> OF POPCORN.
             </span>
