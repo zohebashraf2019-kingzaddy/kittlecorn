@@ -22,8 +22,6 @@ export const business = {
   email: "kettlekingofnevada@gmail.com",
   instagramHandle: "@kettle_kingofnevada",
   instagramUrl: "https://www.instagram.com/kettle_kingofnevada/",
-  cashAppHandle: "$kettlekingofnevada",
-  cashAppUrl: "https://cash.app/$kettlekingofnevada",
   description:
     "Kettle King of Nevada is a locally owned family business serving gourmet, hand-popped kettle corn made right here in Sparks, Nevada.",
   developer: {

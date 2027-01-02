@@ -21,7 +21,7 @@ export default function TermsPage() {
         <h2 className="font-display text-2xl font-black text-ink">Flavors, sizes & packaging</h2>
         <p>Product pictures are for illustration. Flavors, bag sizes, and packaging are subject to availability and owner confirmation.</p>
         <h2 className="font-display text-2xl font-black text-ink">Pricing & payment</h2>
-        <p>Only confirmed prices are shown on this site. Items without a confirmed price are quoted upon request. For order requests, please wait for Kettle King to confirm your order and total before submitting payment via Cash App. Payments are not automatically recorded as paid.</p>
+        <p>Only confirmed prices are shown on this site. Items without a confirmed price are quoted upon request. For order requests, please wait for Kettle King to confirm your order and total before submitting payment. We will let you know how to pay when we confirm. Payments are not automatically recorded as paid.</p>
         <h2 className="font-display text-2xl font-black text-ink">Promotions</h2>
         <p>Promotions are valid for the dates shown and while supplies last, unless extended by the owner.</p>
         <h2 className="font-display text-2xl font-black text-ink">Allergens</h2>

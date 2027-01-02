@@ -9,8 +9,6 @@ import { FlavorBag } from "./popcorn/FlavorBag";
 import { bagPricing } from "@/data/flavors";
 import { bagTotals, describeItem, money, unitPrice } from "@/lib/utils";
 import type { BagItem } from "@/lib/types";
-import { activePaymentProviders } from "@/lib/payments";
-import { CashAppIcon } from "./icons";
 
 export function BagLine({ item, compact = false }: { item: BagItem; compact?: boolean }) {
   const { setQty, removeItem } = useBag();
@@ -89,18 +87,11 @@ export function BagTotals({ items, online = false }: { items: BagItem[]; online?
   );
 }
 
-export function CashAppNotice() {
+export function PaymentNotice() {
   return (
-    <div className="rounded-2xl border border-[#00D64F]/40 bg-[#00D64F]/5 p-4">
-      {activePaymentProviders.map((p) => (
-        <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer" className="btn w-full bg-[#00D64F] text-white hover:brightness-95">
-          <CashAppIcon className="h-5 w-5" /> {p.label}
-        </a>
-      ))}
-      <p className="mt-2 text-center text-xs font-semibold text-ink/75">
-        Please wait for Kettle King to confirm your order and total before submitting payment.
-      </p>
-    </div>
+    <p className="rounded-2xl border border-gold/40 bg-cream p-4 text-center text-xs font-semibold text-ink/75">
+      No payment is needed yet. Kettle King will confirm your order, total, and how to pay.
+    </p>
   );
 }
 
@@ -181,7 +172,7 @@ export function ShoppingBag({ online = false }: { online?: boolean }) {
                     Bulk, event, or delivery? Send a request
                   </Link>
                 ) : (
-                  <CashAppNotice />
+                  <PaymentNotice />
                 )}
                 <button onClick={clear} className="w-full text-center text-xs font-semibold text-ink/50 underline-offset-2 hover:text-royal hover:underline">
                   Clear bag

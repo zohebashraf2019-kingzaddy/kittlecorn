@@ -16,7 +16,7 @@ Designed & developed by **[Nexora Digital LLC](https://www.nexoradigital.live)**
 | **Fundraisers** (`/fundraisers`) | Vintage *Kettle King Gazette* landing page, animated 45% stat, live earnings calculator, inquiry form |
 | **Events** | Upcoming cards (directions, Google/ICS calendar, event pickup), month calendar, past pop-ups. Events auto-move to *past* using America/Los_Angeles time |
 | **Gallery** | Masonry gallery with full-screen lightbox, swipe, zoom, video playback |
-| **Shopping bag** | Slide-out bag saved in `localStorage`; change quantities, Cash App link with "wait for confirmation" notice |
+| **Shopping bag** | Slide-out bag saved in `localStorage`; change quantities, "wait for confirmation" payment notice |
 | **Order inquiry** (`/order`) | Full summary + customer form, sent server-side via Resend; prefilled email/SMS fallback when email isn't configured |
 | **SEO** | Metadata, Open Graph, LocalBusiness/Product/FAQ JSON-LD, `sitemap.xml`, `robots.txt` |
 
@@ -90,7 +90,7 @@ All business content lives in `/data`:
 
 | File | Edit to… |
 | --- | --- |
-| `data/business.ts` | Phone, email, Instagram, Cash App, service area, tagline |
+| `data/business.ts` | Phone, email, Instagram, service area, tagline |
 | `data/flavors.ts` | Add/rename flavors, set `available: false` to hide, add a confirmed `price`, set heat, change how many show first |
 | `data/about.ts` | Owner name, photo and bio (shows "Bio coming soon" until filled in) |
 | `data/events.ts` | Add upcoming pop-ups (ISO time with Pacific offset, e.g. `2027-03-14T10:00:00-07:00`). Past events move automatically |
@@ -143,7 +143,7 @@ Images live in `/public/images/{logo,flavors,products,events,gallery,promotions,
 4. Set `NEXT_PUBLIC_SITE_URL` to the live domain, plus the Resend variables, so paid-order emails go out.
 5. Place a sandbox order. Then switch to the **Production** token, location, webhook key and `SQUARE_ENVIRONMENT=production`, redeploy, and make one small real order and refund it.
 
-Prices are worked out on the server from `data/flavors.ts`. Orders and refunds are managed in the Square Dashboard. Order requests still end in Cash App after the owner confirms.
+Prices are worked out on the server from `data/flavors.ts`. Orders and refunds are managed in the Square Dashboard. For order requests, the owner arranges payment with the customer after confirming.
 
 ---
 

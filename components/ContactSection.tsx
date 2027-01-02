@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageSquare, Phone, ShoppingBag } from "lucide-react";
 import { business, links } from "@/data/business";
-import { CashAppIcon, InstagramIcon } from "./icons";
+import { InstagramIcon } from "./icons";
 import { ContactForm } from "./forms/ContactForm";
 import { Reveal, SectionHeading } from "./ui";
 
@@ -10,7 +10,6 @@ const cards = [
   { icon: MessageSquare, label: "Text", value: business.phoneDisplay, href: links.sms, cta: "Send a Text" },
   { icon: Mail, label: "Email", value: business.email, href: links.mailto, cta: "Send an Email" },
   { icon: InstagramIcon, label: "Instagram", value: business.instagramHandle, href: business.instagramUrl, cta: "Message on Instagram", external: true },
-  { icon: CashAppIcon, label: "Cash App", value: business.cashAppHandle, href: business.cashAppUrl, cta: "Pay after confirmation", external: true },
   { icon: MapPin, label: "Location", value: business.location, cta: "Serving Northern Nevada" },
 ];
 
@@ -40,7 +39,7 @@ export function ContactSection() {
               </>
             );
             return (
-              <Reveal key={c.label} delay={i * 0.04}>
+              <Reveal key={c.label} delay={i * 0.04} className={i === cards.length - 1 ? "sm:col-span-2" : undefined}>
                 {c.href ? (
                   <a href={c.href} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener noreferrer" : undefined} className="group flex h-full items-center gap-4 rounded-3xl border border-cream/15 bg-cream/5 p-5 transition hover:-translate-y-1 hover:border-gold hover:bg-cream/10">
                     {Inner}

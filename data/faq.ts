@@ -36,7 +36,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How can I pay for my order?",
-    a: `Wait for Kettle King to confirm your order and total first. Once confirmed, you can pay with Cash App at ${business.cashAppHandle}. Please don't send payment before your order is confirmed.`,
+    a: `Wait for Kettle King to confirm your order and total first. We'll let you know how to pay when we confirm. Please don't send payment before your order is confirmed.`,
   },
   {
     q: "Do you offer seasonal flavors?",
@@ -51,5 +51,5 @@ export const faqs: { q: string; a: string }[] = [
 /** Used instead of the answers above while online checkout is on. */
 export const onlineFaqAnswers: Record<string, string> = {
   "How do I place an order?": `Add your favorite flavors to your bag and check out online, or call or text ${business.phoneDisplay}. For bulk orders, events, or delivery, send an order request instead. Kettle King will contact you to confirm the pickup time and place.`,
-  "How can I pay for my order?": `Pay securely through Square at checkout. If you sent an order request instead, wait for Kettle King to confirm your total, then pay with Cash App at ${business.cashAppHandle}.`,
+  "How can I pay for my order?": `Pay securely through Square at checkout. If you sent an order request instead, Kettle King will confirm your total and let you know how to pay.`,
 };

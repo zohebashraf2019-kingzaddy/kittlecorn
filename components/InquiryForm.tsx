@@ -10,7 +10,7 @@ import { contactMethods, fulfillmentOptions, orderInquirySchema, orderTypes, typ
 import { scheduledEvents } from "@/data/events";
 import { business } from "@/data/business";
 import { useBag } from "./BagProvider";
-import { BagLine, BagTotals, CashAppNotice } from "./ShoppingBag";
+import { BagLine, BagTotals, PaymentNotice } from "./ShoppingBag";
 import { Field, fieldCls } from "./forms/Field";
 import { FormStatus, Honeypot, SubmitButton } from "./forms/FormStatus";
 import { useInquiry } from "./forms/useInquiry";
@@ -96,7 +96,7 @@ export function InquiryForm() {
           }
         />
         <div className="mt-6">
-          <CashAppNotice />
+          <PaymentNotice />
         </div>
       </div>
     );
@@ -215,7 +215,7 @@ export function InquiryForm() {
           </div>
         </div>
         <div className="mt-4">
-          <CashAppNotice />
+          <PaymentNotice />
         </div>
       </aside>
     </form>

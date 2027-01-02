@@ -47,7 +47,7 @@ export const POST = createInquiryHandler<OrderInquiry>({
         ) +
         section("Selected flavors", itemsHtml(d)) +
         section("Special instructions", d.instructions ? `<p style="white-space:pre-wrap">${esc(d.instructions)}</p>` : "") +
-        `<p style="margin-top:24px;padding:12px;background:#FFF5DF;border-radius:10px;font-size:13px">Reference <strong>${esc(ref)}</strong>. Reply to this email to reach the customer directly. Remember to confirm availability, pricing, and pickup before requesting payment via Cash App.</p>`,
+        `<p style="margin-top:24px;padding:12px;background:#FFF5DF;border-radius:10px;font-size:13px">Reference <strong>${esc(ref)}</strong>. Reply to this email to reach the customer directly. Remember to confirm availability, pricing, and pickup before requesting payment.</p>`,
     ),
   customer: (d, ref) => ({
     to: d.email,

@@ -157,7 +157,7 @@ export async function createSquareCheckout(d: CheckoutOrder, order: PricedOrder,
       checkout_options: {
         redirect_url: `${siteUrl()}/checkout/complete`,
         ask_for_shipping_address: false,
-        accepted_payment_methods: { apple_pay: true, google_pay: true, cash_app_pay: true, afterpay_clearpay: false },
+        accepted_payment_methods: { apple_pay: true, google_pay: true, cash_app_pay: false, afterpay_clearpay: false },
       },
       pre_populated_data: { buyer_email: d.email, ...(phone && { buyer_phone_number: phone }) },
       payment_note: `Kettle King website order ${reference}`,

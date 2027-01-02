@@ -36,7 +36,7 @@ export function DemoOrder({ step }: { step: "pay" | "done" }) {
   return (
     <div className="card p-6 text-center sm:p-10">
       <h1 className="font-display text-3xl font-black">Square payment page goes here</h1>
-      <p className="mt-3 text-ink/70">Once Kettle King&apos;s Square account is connected, customers pay here by card, Apple Pay, Google Pay, or Cash App Pay.</p>
+      <p className="mt-3 text-ink/70">Once Kettle King&apos;s Square account is connected, customers pay here by card, Apple Pay, or Google Pay.</p>
       <p className="mt-6 font-display text-5xl font-black text-royal">{money(order.totalCents / 100)}</p>
       <p className="mt-1 text-sm text-ink/60">Flat rate, no sales tax added</p>
       <Link href="/checkout/complete?demo=1" className="btn-royal mt-8 w-full">

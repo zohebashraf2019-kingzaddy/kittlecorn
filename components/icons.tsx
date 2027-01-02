@@ -10,18 +10,6 @@ export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function CashAppIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
-      <rect width="24" height="24" rx="6" fill="#00D64F" />
-      <path
-        fill="#fff"
-        d="M13.4 6.6l.4-1.6c.1-.3-.2-.6-.5-.6h-1.6c-.2 0-.4.2-.5.4l-.3 1.3c-1.9.2-3.4 1.2-3.4 3 0 1.6 1.2 2.4 3 2.9 1.5.4 2 .7 2 1.3 0 .6-.6 1-1.7 1-1 0-2-.4-2.8-1.1-.2-.2-.5-.2-.7 0l-.9.9c-.2.2-.2.5 0 .7.7.7 1.7 1.2 2.8 1.4l-.4 1.5c-.1.3.2.6.5.6h1.6c.2 0 .4-.2.5-.4l.4-1.5c2.1-.2 3.4-1.4 3.4-3.1 0-1.6-1-2.5-3.1-3-1.4-.4-1.9-.6-1.9-1.2 0-.5.5-.9 1.4-.9.8 0 1.6.3 2.3.8.2.2.5.1.7-.1l.8-.9c.2-.2.2-.5 0-.7-.6-.5-1.4-.9-2.3-1.1z"
-      />
-    </svg>
-  );
-}
-
 export function CrownIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 64 44" aria-hidden="true" {...props}>
