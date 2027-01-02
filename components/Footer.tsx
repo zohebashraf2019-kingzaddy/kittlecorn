@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { business, links } from "@/data/business";
-import { CashAppIcon, InstagramIcon } from "./icons";
+import { InstagramIcon } from "./icons";
 
 const quick = [
   { label: "Our Flavors", href: "/#flavors" },
@@ -62,7 +62,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="eyebrow !text-gold">Follow & Pay</p>
+          <p className="eyebrow !text-gold">Follow Us</p>
           <div className="mt-4 flex flex-col gap-3">
             <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl border border-cream/15 p-3 hover:border-gold/60">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#feda75] via-[#d62976] to-[#4f5bd5]">
@@ -71,13 +71,6 @@ export function Footer() {
               <span>
                 <span className="block text-sm font-bold">Instagram</span>
                 <span className="text-xs text-cream/60">{business.instagramHandle}</span>
-              </span>
-            </a>
-            <a href={business.cashAppUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl border border-cream/15 p-3 hover:border-gold/60">
-              <CashAppIcon className="h-10 w-10" />
-              <span>
-                <span className="block text-sm font-bold">Cash App</span>
-                <span className="text-xs text-cream/60">{business.cashAppHandle} · after confirmation</span>
               </span>
             </a>
           </div>
